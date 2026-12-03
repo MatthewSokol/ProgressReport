@@ -1,8 +1,15 @@
 # Progress Report
 
-**Your week in Azeroth, at a glance.** Progress Report keeps track of what every one of your characters achieved (levels, first dungeon clears, raid kills, gold, profession skill-ups, milestones) and shows it as a recap for this character, this realm and faction, and your whole account. Once a week it pops up with what you did, and you can share your wins with friends or your guild in one click.
+**A weekly recap of your progress in Azeroth.** Progress Report keeps track of what every one of your characters achieved (levels, first dungeon clears, raid kills, gold, profession skill-ups, milestones) and shows it as a recap for this character, this realm and faction, and your whole account. Once a week it pops up with what you did, and you can share your wins with friends or your guild in one click.
 
 For **WoW Forever**.
+
+## What makes Progress Report different
+
+- **What changed, not just what you have.** Alt trackers show your characters as they are now. Progress Report shows what moved this week or month, and when.
+- **More than gold.** Gold sits next to levels, first clears, raid kills, skill-ups and milestones in one recap.
+- **Across all your characters.** One recap for the character, the realm and faction, and the account, with firsts counted across alts ("2 characters cleared Shadowfang Keep").
+- **Made to share.** One click posts your wins to guild, party, raid or a friend, and landmark snapshots keep the big moments.
 
 ## Features
 
@@ -42,13 +49,6 @@ Options → AddOns → Progress Report, or `/progress settings`:
 - **Screenshots with snapshots:** Never, Manual snapshots only (default), All snapshots.
 - **Announce milestones in chat:** a line only you see (on by default).
 - **Chat logging:** Off (default), Basic.
-
-## What makes Progress Report different
-
-- **What changed, not just what you have.** Altoholic and DataStore show your alts' current levels, gold and professions. Progress Report shows what moved this week or month, and when.
-- **More than gold.** Accountant Classic tracks money flow. Progress Report puts gold next to levels, first clears, raid kills, skill-ups and milestones.
-- **Across all your characters.** One recap for the character, the realm and faction, and the account, with firsts counted across alts ("2 characters cleared Shadowfang Keep").
-- **Made to share.** One click posts your wins to guild, party, raid or a friend, and landmark snapshots keep the big moments.
 
 ## Privacy
 

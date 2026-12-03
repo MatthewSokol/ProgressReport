@@ -6,6 +6,7 @@
 ## SavedVariables: ProgressReportDB
 ## IconTexture: Interface\Icons\INV_Misc_Book_09
 ## AddonCompartmentFunc: ProgressReport_OnCompartmentClick
+## Category: Other
 ## X-License: MIT
 
 Core.lua
