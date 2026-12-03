@@ -1,0 +1,4 @@
+<Bindings>
+  <Binding name="PROGRESSREPORT_TOGGLE" header="PROGRESSREPORT" category="ADDONS">ProgressReport.Toggle()</Binding>
+  <Binding name="PROGRESSREPORT_SNAPSHOT" category="ADDONS">ProgressReport.PromptSnapshot()</Binding>
+</Bindings>
