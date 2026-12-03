@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: Progress Report
+## Notes: Your week in review: levels, first dungeon clears and raid kills, milestones, gold and profession skill-ups for this character, realm and whole account. Share your wins and save landmark snapshots.
+## Author: MatthewSokol
+## Version: @project-version@
+## SavedVariables: ProgressReportDB
+## IconTexture: Interface\Icons\INV_Misc_Book_09
+## AddonCompartmentFunc: ProgressReport_OnCompartmentClick
+## X-License: MIT
+
+Core.lua
+Time.lua
+Bosses.lua
