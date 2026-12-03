@@ -13,3 +13,5 @@ Time.lua
 Bosses.lua
 Tracker.lua
 Summary.lua
+Share.lua
+Snapshots.lua
