@@ -14,4 +14,6 @@ Bosses.lua
 Tracker.lua
 Summary.lua
 Share.lua
+UI.lua
 Snapshots.lua
+Settings.lua
