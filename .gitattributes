@@ -2,3 +2,6 @@
 *.lua text eol=lf
 *.toc text eol=lf
 *.xml text eol=lf
+*.tga binary
+*.png binary
+*.webp binary
