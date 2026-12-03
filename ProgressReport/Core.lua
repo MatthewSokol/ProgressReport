@@ -2,7 +2,7 @@
 local ADDON, ns = ...
 ProgressReport = ns
 ns.ADDON = ADDON
-ns.ICON = "Interface\AddOns\ProgressReport\Icon"
+ns.ICON = "Interface\\AddOns\\ProgressReport\\Icon"
 
 BINDING_HEADER_PROGRESSREPORT = "Progress Report"
 BINDING_NAME_PROGRESSREPORT_TOGGLE = "Toggle Progress Report"
