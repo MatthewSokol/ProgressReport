@@ -16,6 +16,7 @@ Forever
 ## CurseForge
 main: Achievements
 additional: Quests & Leveling, Miscellaneous
+project-id: 1849379
 
 ## Wago
 category: Achievements
