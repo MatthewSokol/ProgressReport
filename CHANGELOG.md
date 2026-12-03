@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes. The format follows Keep a Changelog; versions follow Semantic Versioning.
+
+## [Unreleased]
+
+### Added
+- Recap window (`/progress`): your progress for this week, last week, the last 7 or 30 days, this month, last month or all time, side by side for this character, this realm and faction, and your whole account.
+- Tracks levels and XP, net gold change, profession skill-ups, quests turned in, deaths and time played for every character you log in.
+- First dungeon clears and raid boss kills per character, rolled up across your account ("Shadowfang Keep: 2 characters cleared").
+- Milestones: every 10 levels, max level, gold peaks, profession ranks (75/150/225/300), reputation Honored/Revered/Exalted, first clears and first raid kills, with an optional chat announcement only you see.
+- A recap pop-up once per character per week, or every 2 weeks, every month, or never; a week can run Monday to Sunday, Sunday to Saturday, reset to reset, or be a rolling 7 days. Months are calendar months.
+- Share your wins: the Share button (Guild, Party, Raid, Whisper, Copy text), a [Share] link on each win, or `/progress share`. Nothing is sent unless you click or type it.
+- Landmark snapshots: the Snapshot button, `/progress snap [label]`, a key binding, or automatically at milestones. Each keeps your level, gold, zone, professions, gear and average item level, with an optional screenshot, in a gallery with gear tooltips.
+- Settings page (`/progress settings` or `/progress options`): pop-up frequency, week definition, auto snapshots, screenshots, milestone announcements and chat logging (off by default).
