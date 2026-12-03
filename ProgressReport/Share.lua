@@ -13,7 +13,7 @@ end
 
 local CHANNELS = {
   { id = "GUILD", text = "Guild", ok = function() return IsInGuild() end, why = "you're not in a guild." },
-  { id = "PARTY", text = "Party", ok = function() return IsInGroup() end, why = "you're not in a group." },
+  { id = "PARTY", text = "Party", ok = function() return IsInGroup(rawget(_G, "LE_PARTY_CATEGORY_HOME")) end, why = "you're not in a group." },
   { id = "RAID", text = "Raid", ok = function() return IsInRaid() end, why = "you're not in a raid." },
 }
 

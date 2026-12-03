@@ -196,6 +196,7 @@ function ns.BossKill(name, source)
   local now = GetTime()
   if recent[name] and now - recent[name] < 600 then return end
   recent[name] = now
+  seenAlive[name] = nil -- looting the corpse later doesn't count it again
   local c = ns.char
   local instName, instType = GetInstanceInfo()
   local last, world = ns.LAST_BOSSES[name], ns.WORLD_BOSSES[name]

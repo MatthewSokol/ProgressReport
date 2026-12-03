@@ -124,6 +124,7 @@ local function Create()
   snaps:SetPoint("LEFT", preview, "RIGHT", 8, 0)
 
   panel:SetScript("OnShow", function() for _, c in ipairs(controls) do c.Sync() end end)
+  for _, c in ipairs(controls) do c.Sync() end -- OnShow may not fire the first time
 
   if Settings and Settings.RegisterCanvasLayoutCategory then
     category = Settings.RegisterCanvasLayoutCategory(panel, panel.name)

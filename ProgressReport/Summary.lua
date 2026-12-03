@@ -174,7 +174,10 @@ function ns.ColumnText(s)
       row("Levels", ("+%d  (%d to %d)"):format(s.levels, r.from, r.to))
     else
       row("Levels", "+" .. s.levels)
-      for _, r in ipairs(s.levelRows) do sub(("%s%s|r %d to %d"):format(ns.ClassColor(r.class), r.who, r.from, r.to)) end
+      for i, r in ipairs(s.levelRows) do
+        if i > 3 then sub(GREY .. ("+%d more"):format(#s.levelRows - 3) .. "|r") break end
+        sub(("%s%s|r %d to %d"):format(ns.ClassColor(r.class), r.who, r.from, r.to))
+      end
     end
   else
     row("Levels", none)

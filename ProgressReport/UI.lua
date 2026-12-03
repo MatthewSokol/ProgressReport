@@ -34,6 +34,7 @@ function ns.LinkPane(parent)
   m:SetMaxLines(1500)
   if m.SetIndentedWordWrap then m:SetIndentedWordWrap(true) end
   m:SetHyperlinksEnabled(true)
+  m:EnableMouse(true)
   m:EnableMouseWheel(true)
   m:SetScript("OnMouseWheel", function(self, delta)
     if delta > 0 then self:ScrollUp() else self:ScrollDown() end
@@ -157,7 +158,7 @@ local function Create()
     col.sub:SetPoint("TOPLEFT", col.title, "BOTTOMLEFT", 0, -2)
     col.body = col:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     col.body:SetPoint("TOPLEFT", col.sub, "BOTTOMLEFT", 0, -8)
-    col.body:SetWidth(colW - 20)
+    col.body:SetPoint("BOTTOMRIGHT", -10, 6) -- clipped to the column, never over the timeline
     col.body:SetJustifyH("LEFT")
     col.body:SetJustifyV("TOP")
     if col.body.SetSpacing then col.body:SetSpacing(2) end
@@ -314,7 +315,12 @@ function ns.MaybePopup(force)
   end
   local a, b = ns.Range(id, now)
   if not force and not ns.HasActivity(a, b) then
-    return ns.Log("verbose", "pop-up skipped: nothing recorded %s.", ns.RangeText(id, now))
+    ns.Log("verbose", "pop-up skipped: nothing recorded %s.", ns.RangeText(id, now))
+    if id == "lastmonth" then -- an empty month mustn't hold back the weekly recap
+      ns.char.popMonth = ns.MonthKey(now)
+      return ns.MaybePopup()
+    end
+    return
   end
   if mark then mark() end
   ns.lastPopup = id

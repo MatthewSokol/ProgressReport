@@ -141,7 +141,14 @@ local function Slash(msg)
     ns.SetChatLevel(rest)
     return Print("chat logging: " .. rest)
   elseif cmd == "debug" then -- verbose on, or back to the default
-    ns.SetChatLevel(ns.ChatLevel() ~= "verbose" and "verbose" or nil)
+    local db = ns.db
+    if ns.ChatLevel() ~= "verbose" then
+      db.chatLogPrev = db.chatLog
+      ns.SetChatLevel("verbose")
+    else
+      ns.SetChatLevel(db.chatLogPrev) -- back to the player's own choice
+      db.chatLogPrev = nil
+    end
     Print("chat logging: " .. ns.LogText())
     if #ns.skippedEvents > 0 then Print("events this client lacks: " .. table.concat(ns.skippedEvents, ", ")) end
     return
