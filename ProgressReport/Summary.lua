@@ -150,10 +150,15 @@ local function SortedSkills(s)
   return list
 end
 
+-- Forever's GetRealmName() can be empty (one realm per client): say "Your realm" then.
+function ns.RealmName(c)
+  return ((c.realm or "") ~= "") and c.realm or "Your realm"
+end
+
 function ns.ScopeTitle(scope)
   local c = ns.char
   if scope == "char" then return ns.ClassColor(c.class) .. (c.name or "?") .. "|r" end
-  if scope == "realm" then return (c.realm or "?") .. " " .. GREY .. "(" .. (c.faction or "?") .. ")|r" end
+  if scope == "realm" then return ns.RealmName(c) .. " " .. GREY .. "(" .. (c.faction or "?") .. ")|r" end
   return "Whole account"
 end
 
@@ -289,7 +294,8 @@ function ns.ShareText(scope, periodId)
   local s = ns.Summarize(scope, a, b)
   local c = ns.char
   local who = (scope == "char" and c.name)
-    or (scope == "realm" and ("My %s characters on %s"):format(c.faction or "", c.realm or ""))
+    or (scope == "realm" and ((c.realm or "") ~= "" and ("My %s characters on %s"):format(c.faction or "", c.realm)
+      or ("My %s characters"):format(c.faction or "")))
     or "My characters"
   local parts = {}
   if s.levels > 0 then
