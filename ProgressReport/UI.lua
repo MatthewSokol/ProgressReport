@@ -234,8 +234,9 @@ function ns.Refresh()
     local icon = (e.k == "snap") and ns.ICONS.snap or (e.icon or ns.ICON)
     local text = (e.k == "snap") and ("Snapshot: " .. (e.n or "")) or e.text
     if e.major then text = "|cffffd100" .. text .. "|r" end
+    local share = (e.k == "snap" or ns.CanShare(e.kind)) and ShareLink(n) or "|cff888888(not shared)|r"
     feed:AddMessage(("|cff888888%s|r  |T%s:14|t %s%s|r  %s  %s"):format(date("%b %d %H:%M", it.t), icon,
-      ns.ClassColor(c.class), c.name or "?", text, ShareLink(n)))
+      ns.ClassColor(c.class), c.name or "?", text, share))
   end
   if #items == 0 then feed:AddMessage("|cff888888Nothing recorded in this period yet.|r") end
   feed:ScrollToTop()

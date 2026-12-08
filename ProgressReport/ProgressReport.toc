@@ -15,6 +15,9 @@ Core.lua
 Time.lua
 Bosses.lua
 Tracker.lua
+BiS.lua
+Gear.lua
+Legacy.lua
 Summary.lua
 Share.lua
 UI.lua

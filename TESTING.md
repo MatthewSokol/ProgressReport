@@ -4,7 +4,7 @@ A standing checklist, like a CI pipeline: each stage is a gate, and nothing ship
 on the **same build**. It fills as work happens. Each unit of work adds its own group under 2.2 when it
 starts, so it always holds everything the next release needs tested. Cut a release when it gets too long.
 
-**Waiting since the last release** (none yet: the first will be 0.1.0): **1 change, 27 rows** (under 2.2).
+**Waiting since the last release** (none yet: the first will be 0.1.0): **3 changes, 37 rows** (under 2.2).
 
 **Build under test:** `<commit>` (`git describe --tags`), stamped `<date>`. A fix sends the build back to
 stage 1: restamp it, untick stage 1, the smoke rows and every row the fix touches.
@@ -89,6 +89,28 @@ The release needs **zero open problems**.
 - [ ] 2.2.1.25 [release] Chat logging: a fresh install starts at Off; `/progress log basic` and `/progress log off` change what shows; your saved level stays after `/reload`
 - [ ] 2.2.1.26 [backlog] `/pr` opens the window when no other addon uses `/pr`; with an addon that uses `/pr`, `/pr` stays theirs and `/progress` still works
 - [ ] 2.2.1.27 [backlog] `/progress help` lists the commands; an unknown word says "Unknown command: /progress help lists them"
+
+</details>
+
+<details>
+<summary><b>2.2.2 Gear wins: legendaries, epics, BoE, BiS</b> · 0 / 7</summary>
+
+- [ ] 2.2.2.1 [beta] After the update, log in: no Lua errors, and gear you already wear adds no wins
+- [ ] 2.2.2.2 [release] Equip an epic you haven't worn on this character: a "Equipped an epic" milestone with the item link, and a [Share] link in the timeline
+- [ ] 2.2.2.3 [release] Enchant a worn epic: an "Enchanted an epic" win; an epic enchanted before you first wear it gives one "Equipped an enchanted epic" win instead
+- [ ] 2.2.2.4 [release] Loot a Bind on Equip epic: a "Looted a BoE epic" chat line and recap win, "(not shared)" in the timeline and left out of Share; with Share BoE epics on, it's shared
+- [ ] 2.2.2.5 [backlog] Loot a legendary: a "Looted a legendary" win at the top of the recap
+- [ ] 2.2.2.6 [release] With GearQuest Forever installed, loot an item it ranks first for your level and spec: a "Leveling BiS" (or "Pre-raid BiS" at 60) win; `/progress debug` lists GearQuest Forever as a BiS source
+- [ ] 2.2.2.7 [beta] Settings: the "Share BoE epics I loot but don't wear" box is off on a fresh install and keeps its choice after `/reload`
+
+</details>
+
+<details>
+<summary><b>2.2.3 Legacy Points</b> · 0 / 3</summary>
+
+- [ ] 2.2.3.1 [beta] After a restart, `ProgressReportDB.legacyProbe` lists the client's Legacy functions, and the challenge reader is wired to them `auto executed · after the game exits` `auto validated`
+- [ ] 2.2.3.2 [release] Complete a Legacy challenge: a "Legacy challenge: <name> (+1 LP, for a total of X LP)" win, with a chat line and a [Share] link
+- [ ] 2.2.3.3 [release] The recap's Legacy row names one or two challenges and counts three or more, with the total; Share includes it
 
 </details>
 

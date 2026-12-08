@@ -6,7 +6,7 @@ KNOWN_EVENTS = { ADDON_LOADED = true, PLAYER_LOGIN = true, PLAYER_ENTERING_WORLD
   PLAYER_LEVEL_UP = true, PLAYER_XP_UPDATE = true, PLAYER_MONEY = true, SKILL_LINES_CHANGED = true,
   CHAT_MSG_SKILL = true, QUEST_TURNED_IN = true, PLAYER_DEAD = true, CHAT_MSG_COMBAT_FACTION_CHANGE = true,
   ENCOUNTER_END = true, BOSS_KILL = true, UNIT_HEALTH = true, PLAYER_TARGET_CHANGED = true, LOOT_OPENED = true,
-  TIME_PLAYED_MSG = true }
+  TIME_PLAYED_MSG = true, CHAT_MSG_LOOT = true, PLAYER_EQUIPMENT_CHANGED = true, UNIT_INVENTORY_CHANGED = true }
 C_EventUtils = { IsEventValid = function(e) return KNOWN_EVENTS[e] == true end }
 
 local frames = {}
@@ -148,7 +148,23 @@ STUB_GEAR = { [1] = "|cff1eff00|Hitem:1001::::::::20:::::::|h[Testing Hood]|h|r"
   [16] = "|cff0070dd|Hitem:1003::::::::20:::::::|h[Testing Staff]|h|r" }
 GetInventoryItemLink = function(_, slot) return STUB_GEAR[slot] end
 C_Item = { GetDetailedItemLevelInfo = function() return 30 end }
-GetItemInfo = function() return nil end
+-- Item info for gear tests: STUB_ITEMS[id] = { name, quality, equipLoc, bind }; other items aren't cached.
+STUB_ITEMS = {}
+GetItemInfo = function(item)
+  local id = tonumber(type(item) == "string" and item:match("item:(%d+)") or item)
+  local it = id and STUB_ITEMS[id]
+  if not it then return nil end
+  local link = ("|cffa335ee|Hitem:%d::::::::60:::::::|h[%s]|h|r"):format(id, it[1])
+  return it[1], link, it[2], 60, 60, "Armor", "Plate", 1, it[3], 135000 + id, 100, 4, 4, it[4]
+end
+function ITEM_LINK(id, enchant)
+  local name = STUB_ITEMS[id] and STUB_ITEMS[id][1] or "?"
+  return ("|cffa335ee|Hitem:%d:%s:::::::60:::::::|h[%s]|h|r"):format(id, enchant or "", name)
+end
+LOOT_ITEM_SELF = "You receive loot: %s."
+LOOT_ITEM_SELF_MULTIPLE = "You receive loot: %sx%d."
+LOOT_ITEM_PUSHED_SELF = "You receive item: %s."
+LOOT_ITEM_CREATED_SELF = "You create: %s."
 STUB_SHOTS = 0
 Screenshot = function() STUB_SHOTS = STUB_SHOTS + 1 end
 

@@ -16,6 +16,7 @@ local DEFAULTS = {
   announce = true,     -- a chat line (only you see it) when a milestone happens
   autoSnap = "major",  -- off | major | all: record a snapshot when a milestone happens
   shots = "manual",    -- never | manual | all: take a screenshot with a snapshot
+  shareBoE = false,    -- share BoE epics you looted but don't wear (they're always shown to you)
 }
 ns.DEFAULTS = DEFAULTS
 
@@ -151,6 +152,8 @@ local function Slash(msg)
     end
     Print("chat logging: " .. ns.LogText())
     if #ns.skippedEvents > 0 then Print("events this client lacks: " .. table.concat(ns.skippedEvents, ", ")) end
+    local bis = ns.BiSSourcesActive and ns.BiSSourcesActive() or {}
+    Print("BiS sources: " .. (#bis > 0 and table.concat(bis, ", ") or "none installed"))
     return
   elseif ns.commands[cmd] then
     return ns.commands[cmd][1](rest)
