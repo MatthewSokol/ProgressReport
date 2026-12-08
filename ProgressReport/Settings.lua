@@ -102,7 +102,19 @@ local function Create()
   announce.Sync = function() announce:SetChecked(ns.cfg.announce) end
   controls[#controls + 1] = announce
 
-  local logL = Label("Chat logging", announce, 4, -16)
+  local boe = CreateFrame("CheckButton", "ProgressReportShareBoECheck", panel, "UICheckButtonTemplate")
+  boe:SetPoint("TOPLEFT", announce, "BOTTOMLEFT", 0, -4)
+  if boe.Text then boe.Text:SetText("Share BoE epics I loot but don't wear") end
+  boe.tooltipText = "Off: a Bind on Equip epic you loot is celebrated in your chat and recap, but left out of "
+    .. "what you share. Once you equip it, it's shared like any epic."
+  boe:SetScript("OnClick", function(self)
+    ns.cfg.shareBoE = self:GetChecked() and true or false
+    if ns.Refresh then ns.Refresh() end
+  end)
+  boe.Sync = function() boe:SetChecked(ns.cfg.shareBoE) end
+  controls[#controls + 1] = boe
+
+  local logL = Label("Chat logging", boe, 4, -16)
   local log = ChoiceDropDown("ProgressReportLogDropDown", 120, function()
     local t = {
       { value = "off", text = "Off", tip = "Only recaps, milestones, warnings and replies to your commands." },

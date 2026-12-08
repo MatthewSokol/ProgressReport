@@ -219,7 +219,8 @@ function ns.ColumnText(s)
 end
 
 -- The biggest wins of a summary, best first: { icon, label, plain }.
-function ns.TopWins(s, n)
+-- shareOnly leaves out wins that aren't shared (BoE epics unless their sharing is on).
+function ns.TopWins(s, n, shareOnly)
   local list = {}
   local multi = s.scope ~= "char"
   for _, cl in pairs(s.clears) do
@@ -230,8 +231,8 @@ function ns.TopWins(s, n)
     end
   end
   for _, w in ipairs(s.wins) do
-    if w.kind ~= "clear" and w.kind ~= "learn" then
-      local score = (w.kind == "raid" and 95) or (w.kind == "cap" and 90) or (w.major and 60) or 30
+    if w.kind ~= "clear" and w.kind ~= "learn" and not (shareOnly and not ns.CanShare(w.kind)) then
+      local score = ns.GEAR_KINDS[w.kind] or (w.kind == "raid" and 95) or (w.kind == "cap" and 90) or (w.major and 60) or 30
       local who = multi and ("  " .. GREY .. "(" .. w.who .. ")|r") or ""
       list[#list + 1] = { score = score, t = w.t, icon = w.icon, label = w.text .. who }
     end
@@ -309,7 +310,8 @@ function ns.ShareText(scope, periodId)
     end
   end
   for _, w in ipairs(s.wins) do
-    if w.kind == "raid" or w.kind == "cap" or w.kind == "skill" or w.kind == "rep" or w.kind == "gold" then
+    local gear = ns.GEAR_KINDS[w.kind] and ns.CanShare(w.kind)
+    if gear or w.kind == "raid" or w.kind == "cap" or w.kind == "skill" or w.kind == "rep" or w.kind == "gold" then
       parts[#parts + 1] = (scope == "char") and w.text or (w.who .. ": " .. w.text)
     end
   end
@@ -339,7 +341,7 @@ function ns.CopyText(periodId, scope)
         local indent = line:match("^%s+") and "  " or ""
         lines[#lines + 1] = indent .. "- " .. ns.Plain(line):gsub("^%s+", ""):gsub("%s%s+", " ")
       end
-      local wins = ns.TopWins(s, 5)
+      local wins = ns.TopWins(s, 5, true)
       if #wins > 0 then
         lines[#lines + 1] = "Top wins:"
         for _, w in ipairs(wins) do lines[#lines + 1] = "  - " .. ns.Plain(w.label):gsub("%s%s+", " ") end
