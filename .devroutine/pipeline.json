@@ -16,7 +16,7 @@
       "node \"{skills}/wow-mod-dev/scripts/check-brackets.js\" ProgressReport"
     ],
     "test": [
-      "node tools/harness.js tools/smoke.lua tools/alias.lua tools/gear.lua"
+      "node tools/harness.js tools/smoke.lua tools/alias.lua tools/gear.lua tools/legacy.lua"
     ],
     "tryout": [
       "node \"{skills}/wow-mod-dev/scripts/install.js\" ProgressReport"
@@ -26,7 +26,7 @@
     ],
     "changeTests": [
       "node \"{skills}/wow-mod-dev/scripts/check-brackets.js\" ProgressReport",
-      "node tools/harness.js tools/smoke.lua tools/alias.lua tools/gear.lua"
+      "node tools/harness.js tools/smoke.lua tools/alias.lua tools/gear.lua tools/legacy.lua"
     ],
     "package": [
       "powershell -NoProfile -ExecutionPolicy Bypass -File package.ps1 -Version {version}"

@@ -8,6 +8,7 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 - **Gear wins:** legendaries count when looted; epics when first equipped and again when enchanted.
 - **BoE epics:** looting one is celebrated in your chat and recap but not shared, unless you turn on Share BoE epics in settings.
+- **Legacy Points:** each completed Legacy challenge is a win with your new total; recaps name one or two gains and count more, always "for a total of X LP".
 - **Best-in-slot drops:** an item your installed BiS addon ranks first for your character is a win; GearQuest Forever's leveling and pre-raid lists are read today.
 
 ## [0.1.0] - 2026-12-05

@@ -4,7 +4,7 @@ A standing checklist, like a CI pipeline: each stage is a gate, and nothing ship
 on the **same build**. It fills as work happens. Each unit of work adds its own group under 2.2 when it
 starts, so it always holds everything the next release needs tested. Cut a release when it gets too long.
 
-**Waiting since the last release** (none yet: the first will be 0.1.0): **2 changes, 34 rows** (under 2.2).
+**Waiting since the last release** (none yet: the first will be 0.1.0): **3 changes, 37 rows** (under 2.2).
 
 **Build under test:** `<commit>` (`git describe --tags`), stamped `<date>`. A fix sends the build back to
 stage 1: restamp it, untick stage 1, the smoke rows and every row the fix touches.
@@ -102,6 +102,15 @@ The release needs **zero open problems**.
 - [ ] 2.2.2.5 [backlog] Loot a legendary: a "Looted a legendary" win at the top of the recap
 - [ ] 2.2.2.6 [release] With GearQuest Forever installed, loot an item it ranks first for your level and spec: a "Leveling BiS" (or "Pre-raid BiS" at 60) win; `/progress debug` lists GearQuest Forever as a BiS source
 - [ ] 2.2.2.7 [beta] Settings: the "Share BoE epics I loot but don't wear" box is off on a fresh install and keeps its choice after `/reload`
+
+</details>
+
+<details>
+<summary><b>2.2.3 Legacy Points</b> · 0 / 3</summary>
+
+- [ ] 2.2.3.1 [beta] After a restart, `ProgressReportDB.legacyProbe` lists the client's Legacy functions, and the challenge reader is wired to them `auto executed · after the game exits` `auto validated`
+- [ ] 2.2.3.2 [release] Complete a Legacy challenge: a "Legacy challenge: <name> (+1 LP, for a total of X LP)" win, with a chat line and a [Share] link
+- [ ] 2.2.3.3 [release] The recap's Legacy row names one or two challenges and counts three or more, with the total; Share includes it
 
 </details>
 
