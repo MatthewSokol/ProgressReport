@@ -20,6 +20,7 @@ For **WoW Forever**.
 - **Weekly pop-up:** the first time each character logs in in a new week, Progress Report shows last week's recap. You choose how often (every week, every 2 weeks, every month, both, or never) and what a week is (Monday to Sunday, Sunday to Saturday, weekly reset to weekly reset, or a rolling 7 days). Months are always calendar months.
 - **First clears and raid kills:** the last boss of each dungeon counts as a clear, and every raid boss counts, the first time each character kills it.
 - **Milestones:** every 10 levels and max level, gold peaks (10g, 100g, 1,000g, 5,000g), profession ranks (75, 150, 225, 300), reputation Honored, Revered and Exalted, first clears and first raid kills. Each one appears in the timeline, with an optional chat line only you see.
+- **Gear wins:** a legendary counts the moment you loot it. An epic counts when you first equip it, and again when you enchant it. A Bind on Equip epic you loot is celebrated in your chat and recap but kept out of what you share, unless you turn on **Share BoE epics** (once you wear it, it's shared like any epic). Best-in-slot drops count too, when a BiS addon you have installed ranks the item first for your character: today that's **GearQuest Forever** (leveling and pre-raid lists).
 - **Share your wins:** the **Share** button (Guild, Party, Raid, Whisper..., Copy text...), the **[Share]** link next to any win in the timeline, or `/progress share`. Copy text gives you the whole recap to paste into Discord.
 - **Landmark snapshots:** capture your character at a big moment with the **Snapshot** button, `/progress snap Hit 60!`, a key binding, or automatically at milestones. A snapshot keeps your level, gold, zone, professions, equipped gear and average item level, plus an optional screenshot. The gallery (`/progress snaps`) shows each one with hoverable gear links.
 
@@ -48,6 +49,7 @@ Options → AddOns → Progress Report, or `/progress settings`:
 - **Auto snapshots:** Off, Major milestones (default), Every milestone.
 - **Screenshots with snapshots:** Never, Manual snapshots only (default), All snapshots.
 - **Announce milestones in chat:** a line only you see (on by default).
+- **Share BoE epics I loot but don't wear:** off by default.
 - **Chat logging:** Off (default), Basic.
 
 ## Privacy
