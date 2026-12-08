@@ -102,7 +102,7 @@ function ns.Summarize(scope, a, b)
           if e.f then cl.first[#cl.first + 1] = c.name end
         elseif e.k == "ms" then
           s.wins[#s.wins + 1] = { t = e.t, text = e.text, icon = e.icon, major = e.major, kind = e.kind,
-            who = c.name, class = c.class, key = key }
+            who = c.name, class = c.class, key = key, n = e.n, v = e.v }
         end
       end
     end
@@ -187,6 +187,13 @@ function ns.ColumnText(s)
   else
     row("Levels", none)
   end
+  local lpN, lpNames, lpTotal = ns.LegacySummary(s)
+  if lpN > 0 then
+    row("Legacy", ("+%d LP%s"):format(lpN, lpTotal and ("  (total %d)"):format(lpTotal) or ""))
+    if lpN <= 2 then
+      for _, name in ipairs(lpNames) do sub(name) end
+    end
+  end
   if s.xp > 0 then row("XP earned", Commas(s.xp)) end
   local gold = none
   if s.money > 0 then gold = GREEN .. ns.MoneyText(s.money, true) .. "|r"
@@ -231,7 +238,7 @@ function ns.TopWins(s, n, shareOnly)
     end
   end
   for _, w in ipairs(s.wins) do
-    if w.kind ~= "clear" and w.kind ~= "learn" and not (shareOnly and not ns.CanShare(w.kind)) then
+    if w.kind ~= "clear" and w.kind ~= "learn" and w.kind ~= "lp" and not (shareOnly and not ns.CanShare(w.kind)) then
       local score = ns.GEAR_KINDS[w.kind] or (w.kind == "raid" and 95) or (w.kind == "cap" and 90) or (w.major and 60) or 30
       local who = multi and ("  " .. GREY .. "(" .. w.who .. ")|r") or ""
       list[#list + 1] = { score = score, t = w.t, icon = w.icon, label = w.text .. who }
@@ -242,6 +249,8 @@ function ns.TopWins(s, n, shareOnly)
       or ("+%d levels across %d character%s"):format(s.levels, #s.levelRows, #s.levelRows == 1 and "" or "s")
     list[#list + 1] = { score = 50, t = 0, icon = ns.ICONS.level, label = label }
   end
+  local legacy = ns.LegacyText(s)
+  if legacy then list[#list + 1] = { score = 75, t = 0, icon = ns.ICONS.legacy, label = legacy } end
   if s.skillups > 0 then
     list[#list + 1] = { score = 20, t = 0, icon = ns.ICONS.skill, label = ("+%d profession skill-ups"):format(s.skillups) }
   end
@@ -303,6 +312,8 @@ function ns.ShareText(scope, periodId)
     parts[#parts + 1] = (scope == "char") and ("+%d level%s (now %d)"):format(s.levels, s.levels == 1 and "" or "s", c.level or 0)
       or ("+%d levels"):format(s.levels)
   end
+  local legacy = ns.LegacyText(s)
+  if legacy then parts[#parts + 1] = legacy end
   for _, cl in ipairs(SortedClears(s)) do
     if #cl.first > 0 then
       parts[#parts + 1] = (scope == "char" or #cl.first == 1) and ("first clear: " .. cl.inst)
