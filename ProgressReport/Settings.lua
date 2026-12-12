@@ -71,6 +71,7 @@ local function Create()
   local intro = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   intro:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -6)
   intro:SetText("Your week in review: levels, first clears, milestones, gold and skill-ups for this character, realm and account.")
+  ns.DemoMark(panel, "TOPRIGHT", -16, -18)
 
   local popup = Setting("Recap pop-up", intro, "popup", 190, function() return ns.POPUP_CHOICES end)
   local week = Setting("A week runs", popup, "weekStart", 190, function() return ns.WEEK_STARTS end,

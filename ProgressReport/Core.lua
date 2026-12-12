@@ -25,6 +25,29 @@ local function Print(msg, ...)
 end
 ns.Print = Print
 
+-- The demo guard. While the tour runs (ns.demo, Demo.lua), every action that reaches other players or
+-- the disk starts here and is refused: chat messages and screenshots.
+function ns.DemoBlocked(what)
+  if not ns.demo then return false end
+  Print("not in the demo tour: %s. End it first with /progress demo off.", what)
+  return true
+end
+
+-- The DEMO marker: one label per window, shown only while the tour runs (screenshot mode hides it).
+ns.demoMarks = {}
+function ns.DemoMark(parent, point, x, y)
+  local m = parent:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+  m:SetPoint(point, x, y)
+  m:SetText("|cffff3333DEMO|r")
+  ns.demoMarks[#ns.demoMarks + 1] = m
+  m:SetShown(ns.demo ~= nil and not ns.demoShots)
+  return m
+end
+
+function ns.ShowDemoMarks()
+  for _, m in ipairs(ns.demoMarks) do m:SetShown(ns.demo ~= nil and not ns.demoShots) end
+end
+
 -- Chat logging: off, basic or verbose. Feature output, warnings and replies to commands always use Print;
 -- Log("basic") is for routine lines, Log("verbose") for debugging detail.
 local LOG_LEVELS = { off = 0, basic = 1, verbose = 2 }

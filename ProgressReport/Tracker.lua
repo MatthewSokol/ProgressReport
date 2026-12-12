@@ -29,7 +29,7 @@ end
 ns.Day = Day
 
 local function Bump(field, n)
-  local d = Day(ns.char)
+  local d = Day(ns.myChar)
   d[field] = (d[field] or 0) + (n or 1)
 end
 
@@ -47,7 +47,7 @@ local AddLog = ns.AddLog
 -- A milestone happens once per character (id): it's logged, announced, and may record a snapshot.
 -- kind: level, cap, clear, raid, skill, learn, gold, rep.
 function ns.Milestone(id, text, icon, major, kind)
-  local c = ns.char
+  local c = ns.myChar
   if not c or c.ms[id] then return end
   c.ms[id] = time()
   AddLog(c, { k = "ms", text = text, icon = icon, major = major or nil, kind = kind })
@@ -56,12 +56,13 @@ function ns.Milestone(id, text, icon, major, kind)
   end
   local auto = ns.cfg.autoSnap
   if auto == "all" or (auto == "major" and major) then
-    C_Timer.After(2, function() ns.TakeSnapshot(text, true) end)
+    -- automatic snapshots pause while the demo tour runs: they'd land in its made-up data
+    C_Timer.After(2, function() if not ns.demo then ns.TakeSnapshot(text, true) end end)
   end
 end
 
 local function OnLevel(level)
-  local c = ns.char
+  local c = ns.myChar
   level = tonumber(level) or UnitLevel("player")
   c.level = level
   AddLog(c, { k = "lvl", v = level })
@@ -86,7 +87,7 @@ local function OnXP()
 end
 
 local function OnMoney()
-  local c = ns.char
+  local c = ns.myChar
   local m = GetMoney()
   local d = Day(c)
   if d.m0 == nil then d.m0 = c.money or m end
@@ -143,7 +144,7 @@ end
 
 local scanned = false -- the first read of a session only sets the baseline for newly learned professions
 local function ScanSkills()
-  local c = ns.char
+  local c = ns.myChar
   local now, found = ReadSkills()
   if not found then return end
   local baseline = next(c.skills) == nil
@@ -197,7 +198,7 @@ function ns.BossKill(name, source)
   if recent[name] and now - recent[name] < 600 then return end
   recent[name] = now
   seenAlive[name] = nil -- looting the corpse later doesn't count it again
-  local c = ns.char
+  local c = ns.myChar
   local instName, instType = GetInstanceInfo()
   local last, world = ns.LAST_BOSSES[name], ns.WORLD_BOSSES[name]
   local raid = (instType == "raid") or (last and last[2] == "raid") or world or false
@@ -258,7 +259,7 @@ end
 local lastTick
 local function TickPlayed()
   local now = GetTime()
-  if lastTick and ns.char then
+  if lastTick and ns.myChar then
     local dt = now - lastTick
     if dt > 0 and dt < 900 then Bump("p", dt) end
   end
@@ -305,11 +306,11 @@ H.BOSS_KILL = function(_, name) ns.BossKill(name, "boss kill") end
 H.UNIT_HEALTH = function(unit) if unit == "target" then CheckTarget() end end
 H.PLAYER_TARGET_CHANGED = CheckTarget
 H.LOOT_OPENED = CheckTarget
-H.TIME_PLAYED_MSG = function(total) if type(total) == "number" and not Secret(total) then ns.char.played = total end end
+H.TIME_PLAYED_MSG = function(total) if type(total) == "number" and not Secret(total) then ns.myChar.played = total end end
 -- No OnMoney() here: GetMoney() returns 0 during logout on Forever. PLAYER_MONEY already saved the balance.
 H.PLAYER_LOGOUT = function()
   TickPlayed()
-  ns.char.seen = time()
+  ns.myChar.seen = time()
 end
 H.PLAYER_ENTERING_WORLD = function(initial, reload)
   if initial or reload then
@@ -323,7 +324,7 @@ local EVENTS = { "PLAYER_LEVEL_UP", "PLAYER_XP_UPDATE", "PLAYER_MONEY", "SKILL_L
 
 local events = CreateFrame("Frame")
 events:SetScript("OnEvent", function(_, event, ...)
-  if ns.char and H[event] then H[event](...) end
+  if ns.myChar and H[event] then H[event](...) end
 end)
 
 ns.OnLogin(function()
@@ -336,7 +337,8 @@ ns.OnLogin(function()
   end
   c.daily, c.log, c.skills, c.ms = c.daily or {}, c.log or {}, c.skills or {}, c.ms or {}
   c.firsts = c.firsts or { clears = {}, bosses = {} }
-  ns.char, ns.charKey = c, key
+  -- ns.char is the record the windows show (the demo tour swaps it); ns.myChar is where tracking writes.
+  ns.char, ns.myChar, ns.charKey = c, c, key
   Refresh(c)
   if fresh then Baseline(c) end
   OnMoney()
