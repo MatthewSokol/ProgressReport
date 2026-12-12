@@ -60,6 +60,11 @@ realChar.log[#realChar.log] = nil
 EXPECT("automatic snapshots pause", #db.snaps == 0 and #ns.db.snaps == 4)
 EXPECT("saved data untouched during the tour", dump(db) == before)
 
+SLASH("demo shots")
+EXPECT("screenshot mode in dev builds", ns.demoShots == true and LAST_CHAT:find("markers hidden", 1, true) ~= nil, LAST_CHAT)
+SLASH("demo shots")
+EXPECT("screenshot mode off again", not ns.demoShots)
+
 -- Ending it puts the real data back.
 SLASH("demo off")
 EXPECT("demo off", ns.demo == nil and ns.db == db and ns.char == realChar and ns.cfg == db.settings)

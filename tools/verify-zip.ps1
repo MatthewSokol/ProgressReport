@@ -29,7 +29,10 @@ try {
         $listed = @($toc -split "`r?`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith("#") })
         $missing = @($listed | Where-Object { $names -notcontains "ProgressReport/$_" })
         Check ($missing.Count -eq 0) "every TOC file in the zip ($($listed -join ', '))" ($missing -join ", ")
+        Check ($toc -notmatch 'do-not-package|DemoShots') "TOC has no dev-only block" "#@do-not-package@ or DemoShots.lua still listed"
     }
+    $shots = @($names | Where-Object { $_ -match 'DemoShots' })
+    Check ($shots.Count -eq 0) "no demo screenshot mode (DemoShots.lua)" ($shots -join ", ")
 
     $dev = @($names | Where-Object { $_ -match '/(tools|docs|dist|\.devroutine)/|CLAUDE\.md|BACKLOG\.md|TESTING\.md|RELEASING\.md|\.ps1$|\.luacheckrc|\.pkgmeta' })
     Check ($dev.Count -eq 0) "no dev files" ($dev -join ", ")
