@@ -35,4 +35,4 @@ docs/logo.png
 - docs/screenshots/popup.png | The weekly pop-up on your first login after the week ends.
 - docs/screenshots/share.png | Share your week for one character, your realm or your whole account.
 - docs/screenshots/snapshots.png | Landmark snapshots with your gear, gold and professions at that moment.
-- docs/screenshots/demo.gif | Open the recap, switch from this week to last week, share a win.
+- docs/screenshots/demo.gif | Look back at last week and share a win.
