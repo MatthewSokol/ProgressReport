@@ -233,6 +233,7 @@ boot:SetScript("OnEvent", function(self, event, name)
   if event == "ADDON_LOADED" then
     if name ~= ADDON then return end
     self:UnregisterEvent("ADDON_LOADED")
+    ns.freshInstall = ProgressReportDB == nil -- the Welcome popup (WhatsNew.lua)
     ProgressReportDB = ProgressReportDB or {}
     local db = ProgressReportDB
     db.v = db.v or 1
