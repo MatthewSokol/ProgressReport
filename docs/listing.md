@@ -31,8 +31,8 @@ wow-addon, achievements, quests-leveling, misc
 docs/logo.png
 
 ## Screenshots
-- docs/screenshots/recap.png | Your week at a glance: this character, your realm and your whole account side by side.
+- docs/screenshots/recap.png | Your week at a glance: top wins, this character, your realm and your whole account, and a timeline of every win.
 - docs/screenshots/popup.png | The weekly pop-up on your first login after the week ends.
-- docs/screenshots/share.png | Share a win to guild, party or a friend in one click.
+- docs/screenshots/share.png | Share your week for one character, your realm or your whole account.
 - docs/screenshots/snapshots.png | Landmark snapshots with your gear, gold and professions at that moment.
 - docs/screenshots/demo.gif | Open the recap, switch to last month, share a first clear.
