@@ -4,6 +4,12 @@
 
 For **WoW Forever**.
 
+## How to use it
+
+Install it and play: it records on its own. Type `/progress` for your recap, and once a week it pops up by itself.
+
+New here? Type `/progress demo` for a two-minute tour of every feature, with a made-up account in the real windows (marked DEMO; nothing is sent or saved).
+
 ## What makes Progress Report different
 
 - **What changed, not just what you have.** Alt trackers show your characters as they are now. Progress Report shows what moved this week or month, and when.
@@ -33,6 +39,8 @@ For **WoW Forever**.
 | `/progress snap [label]` | Take a landmark snapshot |
 | `/progress snaps` | Open the snapshot gallery |
 | `/progress popup` | Show the weekly pop-up now |
+| `/progress demo` | A two-minute tour of every feature (`next`, `back`, `off`, `list`, or a step's name) |
+| `/progress whatsnew` | What's new in this version |
 | `/progress settings` (or `options`) | Open the settings |
 | `/progress log off\|basic\|verbose` | How much the addon logs to chat (off by default) |
 | `/progress help` | List the commands |

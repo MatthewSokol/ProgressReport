@@ -4,6 +4,10 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+### Added
+- **Demo tour** (`/progress demo`): a two-minute walk through every feature with a made-up account in the real windows, marked DEMO. Nothing is sent to chat, no screenshot is taken and nothing is saved while it runs.
+- **Welcome and What's new popups:** a short welcome after a fresh install, and the highlights after an update, each with a Take the tour button. `/progress whatsnew` shows it again.
+
 ### Fixed
 - The recap's Timeline and the Snapshots window showed only one line, at the bottom of the pane: they now list every entry from the top, newest first.
 - Net gold read 0 (or your whole balance): logging out saved a balance of 0. Existing records are repaired on the first load.
