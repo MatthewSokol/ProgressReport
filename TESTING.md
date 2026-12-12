@@ -93,10 +93,10 @@ The release needs **zero open problems**.
 </details>
 
 <details>
-<summary><b>2.2.4 Fix: Timeline and Snapshots show one line</b> · 0 / 2</summary>
+<summary><b>2.2.4 Fix: Timeline and Snapshots show one line</b> · 1 / 2</summary>
 
 - [ ] 2.2.4.1 [beta] `/progress` on a period with several wins: the Timeline lists them from the top of its pane, newest first, and the mouse wheel scrolls to older ones
-- [ ] 2.2.4.2 [beta] `/progress snaps` shows each snapshot from the top: its label and date, then the character line, professions and gear
+- [x] 2.2.4.2 [beta] `/progress snaps` shows each snapshot from the top: its label and date, then the character line, professions and gear
 </details>
 
 <details>
