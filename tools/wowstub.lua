@@ -6,7 +6,7 @@ KNOWN_EVENTS = { ADDON_LOADED = true, PLAYER_LOGIN = true, PLAYER_ENTERING_WORLD
   PLAYER_LEVEL_UP = true, PLAYER_XP_UPDATE = true, PLAYER_MONEY = true, SKILL_LINES_CHANGED = true,
   CHAT_MSG_SKILL = true, QUEST_TURNED_IN = true, PLAYER_DEAD = true, CHAT_MSG_COMBAT_FACTION_CHANGE = true,
   ENCOUNTER_END = true, BOSS_KILL = true, UNIT_HEALTH = true, PLAYER_TARGET_CHANGED = true, LOOT_OPENED = true,
-  TIME_PLAYED_MSG = true }
+  TIME_PLAYED_MSG = true, PLAYER_REGEN_ENABLED = true }
 C_EventUtils = { IsEventValid = function(e) return KNOWN_EVENTS[e] == true end }
 
 local frames = {}
@@ -27,7 +27,11 @@ local function stub(name)
         local fn = rawget(t, "__s_OnShow"); if fn and not was then fn(t) end
         return
       end
-      if k == "Hide" then rawset(t, "__shown", false); return end
+      if k == "Hide" then
+        local was = rawget(t, "__shown"); rawset(t, "__shown", false)
+        local fn = rawget(t, "__s_OnHide"); if fn and was then fn(t) end
+        return
+      end
       if k == "SetScript" or k == "HookScript" then rawset(t, "__s_" .. a[1], a[2]); return end
       if k == "GetScript" then return rawget(t, "__s_" .. a[1]) end
       if k == "RegisterEvent" then
@@ -222,7 +226,9 @@ GameFontHighlightSmall, ChatFontNormal = {}, {}
 RAID_CLASS_COLORS = setmetatable({}, { __index = function() return { colorStr = "ff3fc7eb" } end })
 SOUNDKIT = setmetatable({}, { __index = function() return 1 end })
 PlaySound = function() end
-C_AddOns = { GetAddOnMetadata = function(_, key) return key == "Version" and "test" or nil end }
+C_AddOns = { GetAddOnMetadata = function(_, key) return key == "Version" and (STUB_VERSION or "test") or nil end }
+STUB_COMBAT = false
+InCombatLockdown = function() return STUB_COMBAT end
 issecretvalue = function() return false end
 UISpecialFrames = {}
 tinsert, tremove = table.insert, table.remove
@@ -244,7 +250,7 @@ local OPTIONAL = { LAST_CHAT = true, ProgressReportDB = true, GetAddOnMetadata =
   InterfaceOptionsFrame_OpenToCategory = true, STUB_OPENED = true, STUB_CATEGORY = true, SetItemRef = true,
   UIDROPDOWNMENU_MENU_VALUE = true, STUB_MENU = true, STUB_POPUP = true, STUB_TARGET = true, STUB_RESET_IN = true,
   GetNumSkillLines = true, GetSkillLineInfo = true, ProgressReportFrame = true, ProgressReportSnapsFrame = true,
-  ProgressReportCopyFrame = true, ProgressReportTour = true }
+  ProgressReportCopyFrame = true, ProgressReportTour = true, ProgressReportWhatsNew = true, STUB_VERSION = true }
 setmetatable(_G, { __index = function(_, k)
   if OPTIONAL[k] then return nil end
   print("UNDEFINED global read: " .. tostring(k))
