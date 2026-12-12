@@ -29,7 +29,7 @@ ns.Print = Print
 -- the disk starts here and is refused: chat messages and screenshots.
 function ns.DemoBlocked(what)
   if not ns.demo then return false end
-  Print("not in the demo tour: %s. End it first with /progress demo off.", what)
+  Print("during the demo tour %s. Type /progress demo off to end it.", what)
   return true
 end
 

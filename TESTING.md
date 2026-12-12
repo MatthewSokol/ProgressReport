@@ -110,7 +110,7 @@ The release needs **zero open problems**.
 <details>
 <summary><b>2.2.17 Demo tour and What's new popups</b> · 0 / 4</summary>
 
-- [ ] 2.2.17.1 [beta] `/progress demo`: Next through all 8 steps; each shows the made-up account (Demo Paladin, Sample Mage, Sample Rogue, Sample Druid) with a red DEMO marker, and the tour panel sits beside the window's right edge; Share... → Guild, a [Share] link and Take snapshot send nothing and take no screenshot ("not in the demo tour"); End tour brings back your own recap and settings
+- [ ] 2.2.17.1 [beta] `/progress demo`: Next through all 8 steps; each shows the made-up account (Demo Paladin, Sample Mage, Sample Rogue, Sample Druid) with a red DEMO marker, and the tour panel sits beside the window's right edge; Share... → Guild, a [Share] link and Take snapshot send nothing and take no screenshot ("during the demo tour nothing is sent to chat"); End tour brings back your own recap and settings
 - [ ] 2.2.17.2 [beta] After the upgrade, a few seconds after login (after the weekly recap if it shows): the What's new popup lists 1.1.0; Take the tour starts the tour; it doesn't show again after `/reload`
 - [ ] 2.2.17.3 [release] `/progress whatsnew` shows the popup again; Escape and Close close it
 - [ ] 2.2.17.4 [backlog] A fresh install (`<env> profile clean`) shows the Welcome popup once, with Take the tour
