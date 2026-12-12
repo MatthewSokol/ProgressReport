@@ -19,6 +19,10 @@ ProgressReportDB = { chars = {
   ["Corvin-Otherrealm"] = { name = "Corvin", realm = "Otherrealm", faction = "Horde", class = "WARRIOR", level = 40,
     daily = { [key(TUE)] = { m0 = 10000, m1 = 90000, p = 600 } }, log = { { t = TUE, k = "lvl", v = 40 } },
     skills = {}, ms = {}, firsts = { clears = {}, bosses = {} } },
+  -- Saved by 1.0.0, which stored the 0 that GetMoney() gives during logout.
+  ["Daro-Testrealm"] = { name = "Daro", realm = "Testrealm", faction = "Alliance", class = "ROGUE", level = 12,
+    money = 0, peak = 250000, daily = { [key(TUE)] = { m0 = 0, m1 = 0, p = 900 } }, log = {},
+    skills = {}, ms = {}, firsts = { clears = {}, bosses = {} } },
 } }
 
 LOGIN()
@@ -29,6 +33,10 @@ EXPECT("defaults filled in", db.settings.popup == "weekly" and db.settings.weekS
 EXPECT("chatLog not saved by default", db.chatLog == nil)
 EXPECT("/progress, /preport registered", SLASH_PROGRESSREPORT1 == "/progress" and SLASH_PROGRESSREPORT2 == "/preport")
 EXPECT("/pr claimed when free", rawget(_G, "SLASH_PROGRESSREPORT3") == "/pr")
+local daro = db.chars["Daro-Testrealm"]
+EXPECT("logout zeros from 1.0.0 dropped", db.v == 2 and daro.money == nil and daro.daily[key(TUE)].m1 == nil and daro.daily[key(TUE)].m0 == nil)
+EXPECT("other balances kept", db.chars["Brisa-Testrealm"].daily[key(TUE)].m1 == 130000)
+db.chars["Daro-Testrealm"] = nil  -- only here for the repair; the counts below expect three characters
 local c = db.chars["Aldren-Testrealm"]
 EXPECT("character record made", c ~= nil and c.name == "Aldren" and c.class == "MAGE" and c.level == 19)
 EXPECT("existing levels are the baseline", c.ms.lvl10 == 0 and c.ms.lvl20 == nil)
@@ -245,3 +253,5 @@ EXPECT("unknown word answers", LAST_CHAT:find("Unknown command", 1, true) ~= nil
 SLASH("help")
 EXPECT("money text", ns.MoneyText(123405) == "12g 34s 5c" and ns.MoneyText(-500) == "-5s" and ns.MoneyText(420000, true) == "+42g")
 EXPECT("duration text", ns.DurationText(3 * 3600 + 5 * 60) == "3h 05m" and ns.DurationText(90000) == "1d 1h")
+STUB_MONEY = 0; FIRE("PLAYER_LOGOUT"); STUB_MONEY = 1420000
+EXPECT("logout keeps the balance (GetMoney() is 0 then)", c.money == 1420000 and c.daily[key(NOW)].m1 == 1420000, c.money)

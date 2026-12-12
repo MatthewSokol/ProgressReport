@@ -4,7 +4,7 @@ A standing checklist, like a CI pipeline: each stage is a gate, and nothing ship
 on the **same build**. It fills as work happens. Each unit of work adds its own group under 2.2 when it
 starts, so it always holds everything the next release needs tested. Cut a release when it gets too long.
 
-**Waiting since the last release** (none yet: the first will be 0.1.0): **1 change, 27 rows** (under 2.2).
+**Waiting since the last release** (none yet: the first will be 0.1.0): **2 changes, 29 rows** (under 2.2).
 
 **Build under test:** `<commit>` (`git describe --tags`), stamped `<date>`. A fix sends the build back to
 stage 1: restamp it, untick stage 1, the smoke rows and every row the fix touches.
@@ -89,6 +89,14 @@ The release needs **zero open problems**.
 - [ ] 2.2.1.25 [release] Chat logging: a fresh install starts at Off; `/progress log basic` and `/progress log off` change what shows; your saved level stays after `/reload`
 - [ ] 2.2.1.26 [backlog] `/pr` opens the window when no other addon uses `/pr`; with an addon that uses `/pr`, `/pr` stays theirs and `/progress` still works
 - [ ] 2.2.1.27 [backlog] `/progress help` lists the commands; an unknown word says "Unknown command: /progress help lists them"
+
+</details>
+
+<details open>
+<summary><b>2.2.18 Gold kept at logout</b> · 0 / 2</summary>
+
+- [ ] 2.2.18.1 [beta] After `/reload` on the fixed build, a character that has played since 1.0.0 shows net gold for This week that matches what it earned or spent since the reload (not 0, not its whole balance)
+- [ ] 2.2.18.2 [release] Log out and back in on the same day: the gold earned before logging out still counts in This week
 
 </details>
 

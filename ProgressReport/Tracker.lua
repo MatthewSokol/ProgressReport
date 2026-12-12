@@ -306,9 +306,9 @@ H.UNIT_HEALTH = function(unit) if unit == "target" then CheckTarget() end end
 H.PLAYER_TARGET_CHANGED = CheckTarget
 H.LOOT_OPENED = CheckTarget
 H.TIME_PLAYED_MSG = function(total) if type(total) == "number" and not Secret(total) then ns.char.played = total end end
+-- No OnMoney() here: GetMoney() returns 0 during logout on Forever. PLAYER_MONEY already saved the balance.
 H.PLAYER_LOGOUT = function()
   TickPlayed()
-  OnMoney()
   ns.char.seen = time()
 end
 H.PLAYER_ENTERING_WORLD = function(initial, reload)

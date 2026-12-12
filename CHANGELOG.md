@@ -4,6 +4,10 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+### Fixed
+
+- Net gold read 0 (or your whole balance): logging out saved a balance of 0. Existing records are repaired on the first load.
+
 ## [1.0.0] - 2026-12-12
 
 ### Changed
