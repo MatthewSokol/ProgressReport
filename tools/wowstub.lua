@@ -52,7 +52,10 @@ function CreateFrame(kind, name, parent, template)
   frames[#frames + 1] = f
   if name then _G[name] = f end
   if template == "UICheckButtonTemplate" then rawset(f, "Text", stub((name or kind) .. ".Text")) end
-  if template == "BasicFrameTemplateWithInset" then rawset(f, "TitleText", stub((name or kind) .. ".TitleText")) end
+  if template == "BasicFrameTemplateWithInset" then
+    rawset(f, "TitleText", stub((name or kind) .. ".TitleText"))
+    rawset(f, "CloseButton", stub((name or kind) .. ".CloseButton"))
+  end
   if kind == "ScrollingMessageFrame" then
     rawset(f, "__lines", {})
     -- __lines is the display order, top to bottom: in TOP insert mode each new message goes above the rest.
@@ -241,7 +244,7 @@ local OPTIONAL = { LAST_CHAT = true, ProgressReportDB = true, GetAddOnMetadata =
   InterfaceOptionsFrame_OpenToCategory = true, STUB_OPENED = true, STUB_CATEGORY = true, SetItemRef = true,
   UIDROPDOWNMENU_MENU_VALUE = true, STUB_MENU = true, STUB_POPUP = true, STUB_TARGET = true, STUB_RESET_IN = true,
   GetNumSkillLines = true, GetSkillLineInfo = true, ProgressReportFrame = true, ProgressReportSnapsFrame = true,
-  ProgressReportCopyFrame = true }
+  ProgressReportCopyFrame = true, ProgressReportTour = true }
 setmetatable(_G, { __index = function(_, k)
   if OPTIONAL[k] then return nil end
   print("UNDEFINED global read: " .. tostring(k))
