@@ -92,6 +92,14 @@ The release needs **zero open problems**.
 
 </details>
 
+<details open>
+<summary><b>2.2.18 Gold kept at logout</b> · 0 / 2</summary>
+
+- [ ] 2.2.18.1 [beta] After `/reload` on the fixed build, a character that has played since 1.0.0 shows net gold for This week that matches what it earned or spent since the reload (not 0, not its whole balance)
+- [ ] 2.2.18.2 [release] Log out and back in on the same day: the gold earned before logging out still counts in This week
+
+</details>
+
 <details>
 <summary><b>2.2.4 Fix: Timeline and Snapshots show one line</b> · 1 / 2</summary>
 

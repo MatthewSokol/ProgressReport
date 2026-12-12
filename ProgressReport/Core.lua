@@ -218,6 +218,19 @@ boot:SetScript("OnEvent", function(self, event, name)
       if db.settings[k] == nil then db.settings[k] = v end
     end
     db.chars = db.chars or {}
+    if db.v < 2 then
+      -- Up to 1.0.0 the balance was saved at logout, when Forever's GetMoney() returns 0: drop those zeros.
+      for _, c in pairs(db.chars) do
+        if c.money == 0 and (c.peak or 0) > 0 then
+          c.money = nil
+          for _, d in pairs(c.daily or {}) do
+            if d.m0 == 0 then d.m0 = nil end
+            if d.m1 == 0 then d.m1 = nil end
+          end
+        end
+      end
+      db.v = 2
+    end
     db.snaps = db.snaps or {}
     ns.db, ns.cfg = db, db.settings
     RunAll(inits, "startup")
