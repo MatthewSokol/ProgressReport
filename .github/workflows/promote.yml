@@ -2,14 +2,14 @@
 # CurseForge file id from that tag's GitHub release (the Release workflow writes "CurseForge file: <id>" there),
 # switches the file to Release on CurseForge, then marks the GitHub release as a full release.
 # Only on the user's go-ahead. Run it from Actions > Promote > Run workflow, or:
-#   gh workflow run promote.yml -f version=0.1.0 -f dry_run=true
+#   gh workflow run promote.yml -f version=1.1.0 -f dry_run=true
 # The dry run (the default) only finds the file id and checks the CurseForge token.
 name: Promote
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version to promote (0.1.0 or v0.1.0)"
+        description: "Version to promote (1.1.0 or v1.1.0)"
         required: true
       dry_run:
         description: "Dry run: find the file id and check the token, change nothing"
@@ -38,12 +38,13 @@ jobs:
           [ -n "$id" ] || { echo "::error::The $tag GitHub release has no 'CurseForge file: <id>' line"; exit 1; }
           echo "TAG=$tag" >> "$GITHUB_ENV"
           echo "FILE_ID=$id" >> "$GITHUB_ENV"
+          # the release notes, known issues included, become the CurseForge changelog (without the file id line)
+          gh release view "$tag" --json body -q .body | grep -v "^CurseForge file:" > "$RUNNER_TEMP/changelog.md"
           echo "$tag is CurseForge file $id" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Switch the CurseForge file to Release
         env:
           CF_API_KEY: ${{ secrets.CF_API_KEY }}
-          CF_PROJECT_ID: ${{ vars.CF_PROJECT_ID }}
-        run: node tools/cf-promote.js --file-id "$FILE_ID" $([ "$DRY" = true ] && echo --dry-run)
+        run: node tools/cf-promote.js --file-id "$FILE_ID" --version "${TAG#v}" --changelog "$RUNNER_TEMP/changelog.md" $([ "$DRY" = true ] && echo --dry-run)
       - name: Mark the GitHub release as a full release
         if: ${{ !inputs.dry_run }}
         env:
