@@ -94,6 +94,7 @@ local function Create()
   frame:SetScript("OnDragStop", frame.StopMovingOrSizing)
   frame:Hide()
   tinsert(UISpecialFrames, "ProgressReportFrame")
+  ns.DemoMark(frame, "TOPLEFT", 10, -5)
   if frame.TitleText then
     frame.TitleText:SetText("Progress Report")
   else
@@ -301,7 +302,7 @@ end
 -- At login: show the recap when one is due and anything happened in its period. force (/progress
 -- popup) shows it now without marking it seen.
 function ns.MaybePopup(force)
-  if not ns.char then return end
+  if not ns.char or (ns.demo and not force) then return end -- the weekly pop-up waits out the demo tour
   local now = time()
   local id, title, mark = ns.PopupDue(now)
   if force then

@@ -56,6 +56,7 @@ function ns.TakeSnapshot(label, auto)
 
   local shots = ns.cfg.shots
   local shoot = Screenshot and (shots == "all" or (shots == "manual" and not auto))
+  if shoot and ns.DemoBlocked("no screenshot is taken") then shoot = false end
   if shoot then
     -- our windows out of the picture, then back
     local hidden = {}
@@ -133,6 +134,7 @@ local function CreateGallery()
   gallery:SetScript("OnDragStop", gallery.StopMovingOrSizing)
   gallery:Hide()
   tinsert(UISpecialFrames, "ProgressReportSnapsFrame")
+  ns.DemoMark(gallery, "TOPLEFT", 10, -5)
   if gallery.TitleText then gallery.TitleText:SetText("Progress Report: snapshots") end
   pane = ns.LinkPane(gallery)
   pane:SetPoint("TOPLEFT", 16, -34)

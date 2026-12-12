@@ -18,6 +18,7 @@ local CHANNELS = {
 }
 
 local function Send(text, chan, target)
+  if ns.DemoBlocked("nothing is sent to chat") then return end
   text = ns.Plain(text)
   if #text > 255 then text = text:sub(1, 252) .. "..." end
   local send = (C_ChatInfo and C_ChatInfo.SendChatMessage) or SendChatMessage
@@ -103,6 +104,7 @@ function ns.ShowCopy(text)
     sf:SetScrollChild(eb)
     copy.eb = eb
     tinsert(UISpecialFrames, "ProgressReportCopyFrame")
+    ns.DemoMark(copy, "TOPLEFT", 10, -5)
   end
   copy.eb:SetText(text)
   copy:Show()
