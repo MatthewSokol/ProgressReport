@@ -4,6 +4,8 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-12
+
 ### Fixed
 - The recap's Timeline and the Snapshots window showed only one line, at the bottom of the pane: they now list every entry from the top, newest first.
 
