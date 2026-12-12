@@ -4,6 +4,9 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+### Changed
+- First full release. The same features as the 0.1.0 Beta: the recap window, levels, gold, professions, quests and dungeon clears across your characters, milestones, the weekly recap pop-up, shared wins and landmark snapshots.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added
