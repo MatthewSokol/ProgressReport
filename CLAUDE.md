@@ -13,6 +13,21 @@ Pipeline: `.devroutine/pipeline.json`, run with the dev-routine skill (`pipeline
 - **Packaging:** `package.ps1` builds `dist/ProgressReport-<version>.zip` from the `vX.Y.Z` tag on HEAD (`-Version` for a test build); `tools/verify-zip.ps1` checks it; `.pkgmeta` lets the CurseForge packager build the same zip from a pushed tag.
 - **Checklist:** `TESTING.md` is the standing next-release checklist. A unit of work adds its group under 2.2 and updates the "Waiting since the last release" count.
 
+## Demo tour
+
+`/progress demo` (`Demo.lua`) swaps `ns.db`, `ns.cfg`, `ns.char` and `ns.charKey` for a made-up account; tracking keeps writing the real character through `ns.myChar`, and `ProgressReportDB` is never reassigned. `ns.DemoBlocked` (Core.lua) refuses chat and screenshots; `tools/demo.lua` tests the guard. `/progress demo shots` (dev builds only, `DemoShots.lua`) hides the DEMO markers for listing screenshots. A new feature gets its step in the same unit of work.
+
+| Step | What it shows | Screenshot |
+| --- | --- | --- |
+| recap | The three columns for this week | Recap window |
+| periods | The period dropdown on Last week | - |
+| firsts | Top wins: a raid clear and a dungeon cleared by 2 characters | Top wins |
+| milestones | The Timeline with milestones and snapshots | Timeline |
+| popup | The weekly pop-up ("Your week in review") | Weekly pop-up |
+| share | The Share... button and [Share] links (nothing is sent) | - |
+| snaps | The snapshot gallery with gear links | Gallery |
+| start | How to start for real and replay the tour | - |
+
 ## Rules for this addon
 
 - Chat is sent only when the player clicks Share, a [Share] link, or types `/progress share`: one message per press, never on a timer or event. Milestone announcements are local `AddMessage` lines only the player sees.
