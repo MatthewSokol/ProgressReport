@@ -155,33 +155,32 @@ end
 
 function ns.RefreshSnapshots()
   if not gallery or not gallery:IsShown() then return end
-  pane:Clear()
-  local list, shown = ns.db.snaps, 0
+  local list, shown, lines = ns.db.snaps, 0, {}
   for i = #list, 1, -1 do
     local s = list[i]
     if not onlyMine or s.key == ns.charKey then
       shown = shown + 1
-      pane:AddMessage(("|T%s:18|t |cffffd100%s|r  |cff888888%s%s|r  |Hprsnap:%d|h|cff66bbff[Share]|r|h"):format(
+      lines[#lines + 1] = (("|T%s:18|t |cffffd100%s|r  |cff888888%s%s|r  |Hprsnap:%d|h|cff66bbff[Share]|r|h"):format(
         ns.ICONS.snap, s.label or "?", date("%b %d %Y, %H:%M", s.t), s.shot and ", screenshot" or "", s.id or 0))
       local where = s.zone and ("  in " .. s.zone .. ((s.sub and s.sub ~= "") and (" (" .. s.sub .. ")") or "")) or ""
-      pane:AddMessage(("     %s%s|r  level %d%s  |cffffffff%s|r"):format(ns.ClassColor(s.class), s.name or "?",
+      lines[#lines + 1] = (("     %s%s|r  level %d%s  |cffffffff%s|r"):format(ns.ClassColor(s.class), s.name or "?",
         s.level or 0, where, ns.MoneyText(s.money)))
       local skills = {}
       for name, rank in pairs(s.skills or {}) do skills[#skills + 1] = name .. " " .. rank end
       table.sort(skills)
-      if #skills > 0 then pane:AddMessage("     " .. table.concat(skills, ", ")) end
+      if #skills > 0 then lines[#lines + 1] = "     " .. table.concat(skills, ", ") end
       if #(s.gear or {}) > 0 then
-        pane:AddMessage(("     |cff888888gear%s:|r %s"):format(s.ilvl and (" (item level " .. s.ilvl .. ")") or "",
+        lines[#lines + 1] = (("     |cff888888gear%s:|r %s"):format(s.ilvl and (" (item level " .. s.ilvl .. ")") or "",
           table.concat(s.gear, " ")))
       end
-      pane:AddMessage(" ")
+      lines[#lines + 1] = " "
     end
   end
   if shown == 0 then
-    pane:AddMessage("|cff888888No snapshots yet. Click Take snapshot, type /progress snap, or bind a key " ..
+    lines[#lines + 1] = ("|cff888888No snapshots yet. Click Take snapshot, type /progress snap, or bind a key " ..
       "(Options, Keybindings, AddOns). Milestones can take them for you too (Settings).|r")
   end
-  pane:ScrollToTop()
+  pane:Fill(lines)
 end
 
 function ns.ToggleSnapshots()

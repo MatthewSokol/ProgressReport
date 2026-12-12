@@ -172,6 +172,9 @@ local feed = PANE_TEXT(ns.feedPane)
 EXPECT("timeline lists wins with share links", feed:find("First clear: Shadowfang Keep", 1, true) ~= nil
   and feed:find("[Share]", 1, true) ~= nil, feed)
 EXPECT("timeline shows both characters", feed:find("Brisa", 1, true) ~= nil and feed:find("Aldren", 1, true) ~= nil)
+local top = rawget(ns.feedPane, "__lines")[1] or ""
+EXPECT("timeline fills from the top, newest entry first", rawget(ns.feedPane, "__mode") == SCROLLING_MESSAGE_FRAME_INSERT_MODE_TOP
+  and top:find("prwin:1", 1, true) ~= nil, top)
 local click = ns.feedPane:GetScript("OnHyperlinkClick")
 STUB_MENU = nil
 click(ns.feedPane, "prwin:1", "[Share]", "LeftButton")

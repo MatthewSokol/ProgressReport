@@ -4,7 +4,7 @@ A standing checklist, like a CI pipeline: each stage is a gate, and nothing ship
 on the **same build**. It fills as work happens. Each unit of work adds its own group under 2.2 when it
 starts, so it always holds everything the next release needs tested. Cut a release when it gets too long.
 
-**Waiting since the last release** (none yet: the first will be 0.1.0): **1 change, 27 rows** (under 2.2).
+**Waiting since the last release** (none yet: the first will be 0.1.0): **2 changes, 29 rows** (under 2.2).
 
 **Build under test:** `<commit>` (`git describe --tags`), stamped `<date>`. A fix sends the build back to
 stage 1: restamp it, untick stage 1, the smoke rows and every row the fix touches.
@@ -90,6 +90,13 @@ The release needs **zero open problems**.
 - [ ] 2.2.1.26 [backlog] `/pr` opens the window when no other addon uses `/pr`; with an addon that uses `/pr`, `/pr` stays theirs and `/progress` still works
 - [ ] 2.2.1.27 [backlog] `/progress help` lists the commands; an unknown word says "Unknown command: /progress help lists them"
 
+</details>
+
+<details>
+<summary><b>2.2.4 Fix: Timeline and Snapshots show one line</b> · 0 / 2</summary>
+
+- [ ] 2.2.4.1 [beta] `/progress` on a period with several wins: the Timeline lists them from the top of its pane, newest first, and the mouse wheel scrolls to older ones
+- [ ] 2.2.4.2 [beta] `/progress snaps` shows each snapshot from the top: its label and date, then the character line, professions and gear
 </details>
 
 <details>

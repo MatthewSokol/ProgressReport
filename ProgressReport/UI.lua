@@ -32,6 +32,14 @@ function ns.LinkPane(parent)
   m:SetJustifyH("LEFT")
   m:SetFading(false)
   m:SetMaxLines(1500)
+  -- Lines fill from the top, so a short list starts at the top of the pane. Fill() adds them in reverse
+  -- because each new message goes above the last one.
+  m:SetInsertMode(SCROLLING_MESSAGE_FRAME_INSERT_MODE_TOP)
+  function m:Fill(lines)
+    self:Clear()
+    for i = #lines, 1, -1 do self:AddMessage(lines[i]) end
+    self:ScrollToBottom()
+  end
   if m.SetIndentedWordWrap then m:SetIndentedWordWrap(true) end
   m:SetHyperlinksEnabled(true)
   m:EnableMouse(true)
@@ -225,8 +233,8 @@ function ns.Refresh()
       row.text:SetText("")
     end
   end
-  feed:Clear()
   wipe(linkTargets)
+  local lines = {}
   local items = ns.Timeline(a, b, 300)
   for n, it in ipairs(items) do
     linkTargets[n] = it
@@ -234,11 +242,11 @@ function ns.Refresh()
     local icon = (e.k == "snap") and ns.ICONS.snap or (e.icon or ns.ICON)
     local text = (e.k == "snap") and ("Snapshot: " .. (e.n or "")) or e.text
     if e.major then text = "|cffffd100" .. text .. "|r" end
-    feed:AddMessage(("|cff888888%s|r  |T%s:14|t %s%s|r  %s  %s"):format(date("%b %d %H:%M", it.t), icon,
+    lines[#lines + 1] = (("|cff888888%s|r  |T%s:14|t %s%s|r  %s  %s"):format(date("%b %d %H:%M", it.t), icon,
       ns.ClassColor(c.class), c.name or "?", text, ShareLink(n)))
   end
-  if #items == 0 then feed:AddMessage("|cff888888Nothing recorded in this period yet.|r") end
-  feed:ScrollToTop()
+  if #items == 0 then lines[1] = "|cff888888Nothing recorded in this period yet.|r" end
+  feed:Fill(lines)
 end
 
 -- Changes arrive in bursts (a boss kill logs two lines); refresh once.

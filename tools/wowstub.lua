@@ -44,6 +44,9 @@ local function stub(name)
 end
 STUB_FRAME = stub
 
+SCROLLING_MESSAGE_FRAME_INSERT_MODE_TOP = 1
+SCROLLING_MESSAGE_FRAME_INSERT_MODE_BOTTOM = 2
+
 function CreateFrame(kind, name, parent, template)
   local f = stub(name or kind)
   frames[#frames + 1] = f
@@ -52,7 +55,12 @@ function CreateFrame(kind, name, parent, template)
   if template == "BasicFrameTemplateWithInset" then rawset(f, "TitleText", stub((name or kind) .. ".TitleText")) end
   if kind == "ScrollingMessageFrame" then
     rawset(f, "__lines", {})
-    rawset(f, "AddMessage", function(self, msg) table.insert(rawget(self, "__lines"), msg) end)
+    -- __lines is the display order, top to bottom: in TOP insert mode each new message goes above the rest.
+    rawset(f, "SetInsertMode", function(self, mode) rawset(self, "__mode", mode) end)
+    rawset(f, "AddMessage", function(self, msg)
+      local at = rawget(self, "__mode") == SCROLLING_MESSAGE_FRAME_INSERT_MODE_TOP and 1 or #rawget(self, "__lines") + 1
+      table.insert(rawget(self, "__lines"), at, msg)
+    end)
     rawset(f, "Clear", function(self) rawset(self, "__lines", {}) end)
   end
   return f
