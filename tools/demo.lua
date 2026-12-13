@@ -33,6 +33,22 @@ for i = 2, #ns.DEMO_STEPS do SLASH("demo next") end
 EXPECT("last step reached", ProgressReportTour.count:GetText() == #ns.DEMO_STEPS .. "/" .. #ns.DEMO_STEPS)
 SLASH("demo snaps")
 EXPECT("snapshots step opens the gallery", ProgressReportSnapsFrame and ProgressReportSnapsFrame:IsShown())
+-- Demo gear never reaches the game's item tooltip (other addons add your data to it): no item: links,
+-- and hovering one builds our own tooltip.
+local realLinks, demoLinks = 0, 0
+for _, s in ipairs(ns.db.snaps) do
+  for _, link in ipairs(s.gear or {}) do
+    if link:find("|Hitem:", 1, true) then realLinks = realLinks + 1 end
+    if link:find("|Hprdemoitem:", 1, true) then demoLinks = demoLinks + 1 end
+  end
+end
+EXPECT("demo gear uses demo links only", realLinks == 0 and demoLinks > 0, realLinks .. " real, " .. demoLinks .. " demo")
+local setLink, tipText = 0, nil
+rawset(GameTooltip, "SetHyperlink", function() setLink = setLink + 1 end)
+rawset(GameTooltip, "SetItemByID", function() setLink = setLink + 1 end)
+rawset(GameTooltip, "SetText", function(_, text) tipText = text end)
+ns.feedPane:GetScript("OnHyperlinkEnter")(ns.feedPane, "prdemoitem:12784")
+EXPECT("demo item tooltip built by hand", setLink == 0 and tipText and tipText:find("Arcanite Reaper", 1, true) ~= nil, tipText)
 SLASH("demo firsts")
 EXPECT("account column rolls up first clears", PANE_TEXT(ns.feedPane):find("First clear: Molten Core", 1, true) ~= nil)
 SLASH("demo bogus")
