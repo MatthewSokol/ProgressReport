@@ -9,6 +9,31 @@ local _, ns = ...
 local DAY, GOLD = 86400, 10000
 local ME = "Demo Paladin-Testrealm"
 
+-- Demo gear: real items (name, quality, kind), in our own link type. Their tooltip is built from this
+-- table (ns.DemoItemTooltip), never from the game's item tooltip, so no addon can add your data to it.
+ns.DEMO_ITEMS = {
+  [12784] = { name = "Arcanite Reaper", color = "ffa335ee", kind = "Two-Hand Axe" },
+  [12640] = { name = "Lionheart Helm", color = "ffa335ee", kind = "Plate Head" },
+}
+
+function ns.DemoItemLink(id)
+  local it = ns.DEMO_ITEMS[id]
+  return ("|c%s|Hprdemoitem:%d|h[%s]|h|r"):format(it.color, id, it.name)
+end
+
+function ns.DemoItemTooltip(owner, id)
+  local it = ns.DEMO_ITEMS[id]
+  if not it then return end
+  local icon = C_Item and C_Item.GetItemIconByID and C_Item.GetItemIconByID(id)
+  local c = it.color
+  GameTooltip:SetOwner(owner, "ANCHOR_CURSOR")
+  GameTooltip:SetText((icon and ("|T" .. icon .. ":16|t ") or "") .. it.name, tonumber(c:sub(3, 4), 16) / 255,
+    tonumber(c:sub(5, 6), 16) / 255, tonumber(c:sub(7, 8), 16) / 255)
+  GameTooltip:AddLine(it.kind, 1, 1, 1)
+  GameTooltip:AddLine("Demo gear: shown for the tour.", 0.6, 0.6, 0.6)
+  GameTooltip:Show()
+end
+
 local function NewChar(name, realm, faction, class, level)
   return { name = name, realm = realm, faction = faction, class = class, level = level, daily = {}, log = {},
     skills = {}, ms = {}, firsts = { clears = {}, bosses = {} } }
@@ -71,7 +96,8 @@ function ns.DemoData()
   Log(druid, { t = W(0.35), k = "lvl", v = 18 })
   Ms(druid, W(0.36), "Honored with Darnassus", I.rep, false, "rep")
 
-  local reaper, helm = "|cffa335ee|Hitem:12784|h[Arcanite Reaper]|h|r", "|cffa335ee|Hitem:12640|h[Lionheart Helm]|h|r"
+  -- Real items, shown with our own tooltip (UI.lua): never SetHyperlink, which other addons fill with your data.
+  local reaper, helm = ns.DemoItemLink(12784), ns.DemoItemLink(12640)
   local snaps = {
     { id = 1, t = L(0.7), key = ME, name = "Demo Paladin", class = "PALADIN", label = "Hit 40!", level = 40,
       money = 1180 * GOLD, zone = "Stranglethorn Vale", sub = "Booty Bay", skills = { Blacksmithing = 190 }, gear = {} },

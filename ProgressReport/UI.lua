@@ -48,6 +48,8 @@ function ns.LinkPane(parent)
     if delta > 0 then self:ScrollUp() else self:ScrollDown() end
   end)
   m:SetScript("OnHyperlinkEnter", function(self, link)
+    local demoItem = link:match("^prdemoitem:(%d+)")
+    if demoItem then return ns.DemoItemTooltip(self, tonumber(demoItem)) end
     if link:find("^item:") then
       GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
       GameTooltip:SetHyperlink(link)
