@@ -29,6 +29,23 @@ New here? Type `/progress demo` for a two-minute tour of every feature, with a m
 - **Share your wins:** the **Share** button (Guild, Party, Raid, Whisper..., Copy text...), the **[Share]** link next to any win in the timeline, or `/progress share`. Copy text gives you the whole recap to paste into Discord.
 - **Landmark snapshots:** capture your character at a big moment with the **Snapshot** button, `/progress snap Hit 60!`, a key binding, or automatically at milestones. A snapshot keeps your level, gold, zone, professions, equipped gear and average item level, plus an optional screenshot. The gallery (`/progress snaps`) shows each one with hoverable gear links.
 
+## Screenshots
+
+![The recap window: top wins, three columns and the timeline](docs/screenshots/recap.png)
+*Your week at a glance: top wins, this character, your realm and your whole account, and a timeline of every win.*
+
+![The weekly pop-up](docs/screenshots/popup.png)
+*The weekly pop-up on your first login after the week ends.*
+
+![The Share menu](docs/screenshots/share.png)
+*Share your week for one character, your realm or your whole account.*
+
+![The snapshot gallery](docs/screenshots/snapshots.png)
+*Landmark snapshots with your gear, gold and professions at that moment.*
+
+![Looking back at last week and sharing a win](docs/screenshots/demo.gif)
+*Look back at last week and share a win.*
+
 ## Commands
 
 | Command | What it does |
