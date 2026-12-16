@@ -43,8 +43,8 @@ New here? Type `/progress demo` for a two-minute tour of every feature, with a m
 ![The snapshot gallery](docs/screenshots/snapshots.png)
 *Landmark snapshots with your gear, gold and professions at that moment.*
 
-![Switching periods and sharing a win](docs/screenshots/demo.gif)
-*Switch periods and share a win.*
+![Switching periods, then the Share menu](docs/screenshots/demo.gif)
+*Switch periods, then share the week from the Share menu.*
 
 ## Commands
 
