@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: Progress Report (Weekly Recap)
 ## Notes: Recaps your week: levels, first dungeon clears, raid kills, gold and profession skill-ups for each character, your realm and your whole account.
-## Author: MatthewSokol
+## Author: ViperXpyro
 ## Version: @project-version@
 ## SavedVariables: ProgressReportDB
 ## IconTexture: Interface\AddOns\ProgressReport\Icon
