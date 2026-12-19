@@ -14,6 +14,9 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 - The recap's Timeline and the Snapshots window showed only one line, at the bottom of the pane: they now list every entry from the top, newest first.
 - Net gold read 0 (or your whole balance): logging out saved a balance of 0. Existing records are repaired on the first load.
 
+### Known issues
+- Released before these were played in game: the Timeline scrolling from the top on a busy week, the demo tour's 8 steps, the What's new popup after an update (and `/progress whatsnew`), and net gold across a logout. Report anything odd on the CurseForge page.
+
 ## [1.0.0] - 2026-12-12
 
 ### Changed
