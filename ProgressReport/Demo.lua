@@ -82,6 +82,7 @@ function ns.DemoData()
   Clear(mage, W(0.55), "High Inquisitor Whitemane", "Scarlet Monastery: Cathedral")
   Log(mage, { t = W(0.4), k = "skill", n = "Tailoring", a = 120, v = 160 })
   Ms(mage, W(0.4), "Tailoring reached 150", I.skill, false, "skill")
+  Ms(mage, W(0.45), "Attuned: Razorfen Downs", I.attune, false, "attune")
 
   -- Horde on the same realm: in the account column, not in "Realm & faction".
   local rogue = Add(NewChar("Sample Rogue", "Testrealm", "Horde", "ROGUE", 60), "Sample Rogue-Testrealm")
@@ -141,6 +142,7 @@ local STEPS = {
   { key = "milestones", title = "Milestones and the timeline", frame = "ProgressReportFrame", setup = Recap("thisweek"), lines = {
     "The Timeline lists every milestone and snapshot, newest first, on every character.",
     "Milestones: every 10 levels, gold peaks, profession ranks, reputation, first clears.",
+    "With the Attune addon, each attunement it finishes is one too: Sample Mage, Razorfen Downs.",
     "In real play each one also prints a chat line only you see (Settings can turn it off)." } },
   { key = "popup", title = "Weekly pop-up", frame = "ProgressReportFrame", setup = Recap("lastweek", "Your week in review"), lines = {
     "The first time each character logs in in a new week, this pops up with last week's recap.",
