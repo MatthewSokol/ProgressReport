@@ -57,4 +57,5 @@ ns.ICONS = {
   rep = "Interface\\Icons\\INV_Shirt_GuildTabard_01",
   snap = "Interface\\Icons\\INV_Misc_Spyglass_02",
   quest = "Interface\\Icons\\INV_Misc_Note_01",
+  attune = "Interface\\Icons\\INV_Misc_Key_14",
 }
