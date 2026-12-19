@@ -1,0 +1,49 @@
+{
+  "project": 1849379,
+  "readAt": "2026-12-19T19:41:24.729Z",
+  "source": "author pages (read only): description editor, media gallery, relations, general settings",
+  "gallery": [
+    {
+      "title": "Your week at a glance",
+      "caption": "Top wins, this character, your realm and your whole account side by side, and a timeline of every win.",
+      "featured": true,
+      "file": "gallery/recap-png.png",
+      "url": "https://media.forgecdn.net/attachments/2388/29/recap-png.png"
+    },
+    {
+      "title": "Weekly pop-up",
+      "caption": "Your week in review, on your first login after the week ends.",
+      "featured": false,
+      "file": "gallery/popup-png.png",
+      "url": "https://media.forgecdn.net/attachments/2388/28/popup-png.png"
+    },
+    {
+      "title": "Share a win",
+      "caption": "Share your week for one character, your realm or your whole account, to guild, party, raid, a whisper or copied text.",
+      "featured": false,
+      "file": "gallery/share-png.png",
+      "url": "https://media.forgecdn.net/attachments/2388/30/share-png.png"
+    },
+    {
+      "title": "Landmark snapshots",
+      "caption": "Your gear, gold and professions at the big moments, with hoverable gear links.",
+      "featured": false,
+      "file": "gallery/snapshots-png.png",
+      "url": "https://media.forgecdn.net/attachments/2388/31/snapshots-png.png"
+    },
+    {
+      "title": "Look back and share",
+      "caption": "Look back at last week and share a win.",
+      "featured": false,
+      "file": "gallery/demo-gif.gif",
+      "url": "https://media.forgecdn.net/attachments/2388/27/demo-gif.gif"
+    }
+  ],
+  "relations": [],
+  "general": {
+    "name": "Progress Report (Weekly Recap)",
+    "slug": "progress-report-weekly-recap",
+    "summary": "Recaps your week: levels, first dungeon clears, raid kills, gold and profession skill-ups for each character, your realm and your whole account.",
+    "mainCategory": "Achievements"
+  }
+}
