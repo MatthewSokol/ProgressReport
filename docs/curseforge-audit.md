@@ -33,3 +33,12 @@ Every change made to this project's CurseForge pages through the browser: the pl
 - **Done (2026-12-20, finished by 18:07 UTC):** sign-in checked first; social link added and General saved ("Changes saved successfully"); source set to GitHub with the repo URL and saved. Read back: social link GitHub (type 13) https://github.com/MatthewSokol/ProgressReport; source host GitHub, https://github.com/MatthewSokol/ProgressReport, no automatic packaging.
 - **Not done:** nothing.
 - **Validation:** pending: the validation page, checked in incognito.
+
+## 2026-12-20: base slug (project 1849379)
+
+- **Plan:** one change on General: Slug `progress-report-weekly-recap` -> `progress-report` (the brand alone, so another project can't take it; the name "Progress Report (Weekly Recap)" stays). Base slug checked free first: cfwidget 404 and the public `/wow/addons/progress-report` page 404. No links to update: the TOC's `## X-Website` uses `/projects/1849379`, and the README and description don't use the slug.
+- **Approved:** in chat, 2026-12-20, after the plan above was shown: "Yes, change it". A chat approval of a single-row plan (wow-mod-seo `references/curseforge-ui.md` §2).
+- **Backup:** `docs/curseforge-backup/2026-12-20/general-slug.json`: name, slug, summary and categories as read at 23:32:36 UTC, before the change.
+- **Done:** signed in and project 1849379 checked first; only the slug field changed; Save at 23:32:51 UTC ("Changes saved successfully"). Reloaded: the slug reads `progress-report`, the name is unchanged.
+- **Old URL:** at 23:33 UTC the public site still served the old slug and showed 404 for the new one (public pages lag); rechecked below.
+- **Validation:** pending: the user checks the new URL in incognito.
