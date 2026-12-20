@@ -4,7 +4,7 @@ A standing checklist, like a CI pipeline: each stage is a gate, and nothing ship
 on the **same build**. It fills as work happens. Each unit of work adds its own group under 2.2 when it
 starts, so it always holds everything the next release needs tested. Cut a release when it gets too long.
 
-**Waiting since the last release** (1.1.0): **1 change, 4 rows** (2.2.19). 2.3 holds 1.1.0's unplayed rows as backlog.
+**Waiting since the last release** (1.1.0): **1 change, 5 rows** (2.2.19). 2.3 holds 1.1.0's unplayed rows as backlog.
 
 **Build under test:** `<commit>` (`git describe --tags`), stamped `<date>`. A fix sends the build back to
 stage 1: restamp it, untick stage 1, the smoke rows and every row the fix touches.
@@ -95,12 +95,13 @@ The release needs **zero open problems**.
 </details>
 
 <details open>
-<summary><b>2.2.19 Attune attunements are milestones</b> · 0 / 4</summary>
+<summary><b>2.2.19 Attune attunements are milestones</b> · 0 / 5</summary>
 
-- [ ] 2.2.19.1 [beta] With Attune loaded, log in on a character that already has attunements: no "Attuned:" lines appear for them (they're its starting point), and no Lua errors
-- [ ] 2.2.19.2 [beta] Finish a step that completes an attunement or dungeon quest chain in Attune: within about 15 seconds an "Attuned: <name>" milestone line shows in chat (if announcements are on) and in the Timeline, with Attune's icon
-- [ ] 2.2.19.3 [release] A raid attunement shows in Top wins; Share... includes "Attuned: <name>"
-- [ ] 2.2.19.4 [backlog] With Attune disabled, Progress Report loads and works as before
+- [ ] 2.2.19.1 [beta] [P1] With Attune loaded, log in on a character that already has attunements: no "Attuned:" lines appear for them (they're its starting point), and no Lua errors
+- [ ] 2.2.19.2 [beta] [P1] Finish a step that completes an attunement or dungeon quest chain in Attune: within about 15 seconds an "Attuned: <name>" milestone line shows in chat (if announcements are on) and in the Timeline, with Attune's icon
+- [ ] 2.2.19.3 [release] [P2] A raid attunement shows in Top wins; Share... includes "Attuned: <name>"
+- [ ] 2.2.19.4 [backlog] [P4] With Attune disabled, Progress Report loads and works as before
+- [ ] 2.2.19.5 [beta] [P1] First screenshot: an "Attuned: <name>" milestone in the recap Timeline (or Top wins), names hidden, in `docs/screenshots/`
 </details>
 
 <details open>
