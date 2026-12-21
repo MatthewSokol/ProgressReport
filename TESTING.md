@@ -4,7 +4,7 @@ A standing checklist, like a CI pipeline: each stage is a gate, and nothing ship
 on the **same build**. It fills as work happens. Each unit of work adds its own group under 2.2 when it
 starts, so it always holds everything the next release needs tested. Cut a release when it gets too long.
 
-**Waiting since the last release** (1.1.0): **1 change, 5 rows** (2.2.19). 2.3 holds 1.1.0's unplayed rows as backlog.
+**Waiting since the last release** (1.1.0): **2 changes, 8 rows** (2.2.19 and 2.2.20). 2.3 holds 1.1.0's unplayed rows as backlog.
 
 **Build under test:** `<commit>` (`git describe --tags`), stamped `<date>`. A fix sends the build back to
 stage 1: restamp it, untick stage 1, the smoke rows and every row the fix touches.
@@ -102,6 +102,14 @@ The release needs **zero open problems**.
 - [ ] 2.2.19.3 [release] [P2] A raid attunement shows in Top wins; Share... includes "Attuned: <name>"
 - [ ] 2.2.19.4 [backlog] [P4] With Attune disabled, Progress Report loads and works as before
 - [ ] 2.2.19.5 [beta] [P1] First screenshot: an "Attuned: <name>" milestone in the recap Timeline (or Top wins), names hidden, in `docs/screenshots/`
+</details>
+
+<details open>
+<summary><b>2.2.20 LagLens reports</b> · 0 / 3</summary>
+
+- [ ] 2.2.20.1 [beta] [P1] With LagLens on, play a minute, then `/laglens api`: ProgressReport is listed with counts (skillscan, targetcheck, logentry, summarize) and its state (chars, logEntries, snapshots, summarizeWorstMs); no Lua errors
+- [ ] 2.2.20.2 [release] [P2] A few days of play: LagLens's saved data shows no snapshot with ProgressReport in `cpu.top`, no watch trigger for it, and a low `watchLog` maxMs
+- [ ] 2.2.20.3 [backlog] [P4] With LagLens disabled, Progress Report loads and works as before
 </details>
 
 <details open>
