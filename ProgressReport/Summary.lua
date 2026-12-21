@@ -231,7 +231,7 @@ function ns.TopWins(s, n)
   end
   for _, w in ipairs(s.wins) do
     if w.kind ~= "clear" and w.kind ~= "learn" then
-      local score = (w.kind == "raid" and 95) or (w.kind == "cap" and 90) or (w.major and 60) or 30
+      local score = (w.kind == "raid" and 95) or (w.kind == "cap" and 90) or (w.kind == "attune" and (w.major and 85 or 50)) or (w.major and 60) or 30
       local who = multi and ("  " .. GREY .. "(" .. w.who .. ")|r") or ""
       list[#list + 1] = { score = score, t = w.t, icon = w.icon, label = w.text .. who }
     end
@@ -309,7 +309,8 @@ function ns.ShareText(scope, periodId)
     end
   end
   for _, w in ipairs(s.wins) do
-    if w.kind == "raid" or w.kind == "cap" or w.kind == "skill" or w.kind == "rep" or w.kind == "gold" then
+    if w.kind == "raid" or w.kind == "cap" or w.kind == "skill" or w.kind == "rep" or w.kind == "gold"
+      or w.kind == "attune" then
       parts[#parts + 1] = (scope == "char") and w.text or (w.who .. ": " .. w.text)
     end
   end

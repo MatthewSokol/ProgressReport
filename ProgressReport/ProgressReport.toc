@@ -4,6 +4,7 @@
 ## Author: ViperXpyro
 ## Version: @project-version@
 ## SavedVariables: ProgressReportDB
+## OptionalDeps: Attune
 ## IconTexture: Interface\AddOns\ProgressReport\Icon
 ## AddonCompartmentFunc: ProgressReport_OnCompartmentClick
 ## Category: Other
@@ -15,6 +16,7 @@ Core.lua
 Time.lua
 Bosses.lua
 Tracker.lua
+AttuneLink.lua
 Summary.lua
 Share.lua
 UI.lua

@@ -45,7 +45,7 @@ end
 local AddLog = ns.AddLog
 
 -- A milestone happens once per character (id): it's logged, announced, and may record a snapshot.
--- kind: level, cap, clear, raid, skill, learn, gold, rep.
+-- kind: level, cap, clear, raid, skill, learn, gold, rep, attune (AttuneLink.lua).
 function ns.Milestone(id, text, icon, major, kind)
   local c = ns.myChar
   if not c or c.ms[id] then return end
