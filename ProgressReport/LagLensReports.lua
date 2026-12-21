@@ -9,7 +9,8 @@ local clock = rawget(_G, "GetTimePreciseSec") -- never debugprofilestart(): it r
 function ns.LagCount(key, n) if LL and LL.Count then LL.Count(ADDON, key, n) end end
 function ns.LagMark(text) if LL and LL.Mark then LL.Mark(ADDON, text) end end
 
--- The slowest recap build in the last minute, with its age. Reading it changes nothing.
+-- A slow recent recap build, with its age: a build at least as slow replaces it, and so does the next build
+-- once it's over a minute old. Reading it changes nothing.
 local worstMs, worstAt = 0, 0
 
 if LL and ns.Summarize then
