@@ -29,6 +29,7 @@ end
 
 -- The first look at a character records the attunements it already has, quietly: they aren't news.
 function ns.ScanAttune()
+  ns.LagCount("attunescan")
   local c = ns.myChar
   local toon = c and AttuneToon()
   if not toon then return end
