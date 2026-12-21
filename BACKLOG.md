@@ -19,5 +19,6 @@ Work to pick from. One line per item: `- [ ] **Title:** what and why (source; le
 - [ ] 6 P4 **Classic Era support:** a second interface number (11509) with API guards for the older settings and menu APIs (idea; minor)
 - [ ] 7 P4 **Launcher:** a LibDataBroker / minimap button that opens the recap, as one more way in (ui conventions; minor)
 - [ ] 8 P2 **Gear wins, BiS drops and Legacy Points (PR #11, started):** rebase onto main, add its demo step and first screenshot, then play its rows. The Legacy challenge reader waits on the legacy probe.
+- [ ] 9 P2 **CurseForge relations after 1.2.0 ships:** add LagLens (project 1888231) and Attune as Optional Dependency relations, through an approval page with a backup and an audit entry. The TOC already lists both in `## OptionalDeps`.
 
 ## Done

@@ -35,6 +35,7 @@ end
 
 -- The event log: { t, k = "lvl"|"skill"|"boss"|"clear"|"ms"|"snap", ... }, oldest first.
 function ns.AddLog(c, e)
+  ns.LagCount("logentry")
   e.t = e.t or time()
   local log = c.log
   log[#log + 1] = e
@@ -144,6 +145,7 @@ end
 
 local scanned = false -- the first read of a session only sets the baseline for newly learned professions
 local function ScanSkills()
+  ns.LagCount("skillscan")
   local c = ns.myChar
   local now, found = ReadSkills()
   if not found then return end
@@ -220,6 +222,7 @@ function ns.BossKill(name, source)
 end
 
 local function CheckTarget()
+  ns.LagCount("targetcheck")
   if not UnitExists("target") or UnitIsPlayer("target") then return end
   local name = UnitName("target")
   if type(name) ~= "string" or Secret(name) then return end

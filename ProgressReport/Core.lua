@@ -1,5 +1,10 @@
 -- Progress Report: namespace, saved data, chat output, chat logging, events and the slash command.
 local ADDON, ns = ...
+
+-- LagLensReports.lua replaces these. They stay here, in a file older builds already listed, so a /reload
+-- after an update (the game keeps the old .toc file list until it restarts) never calls a missing helper.
+ns.LagCount = ns.LagCount or function() end
+ns.LagMark = ns.LagMark or function() end
 ProgressReport = ns
 ns.ADDON = ADDON
 ns.ICON = "Interface\\AddOns\\ProgressReport\\Icon"

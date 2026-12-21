@@ -62,6 +62,8 @@ Options → AddOns → Progress Report, or `/progress settings`:
 
 ## Privacy
 
+With LagLens installed (optional), Progress Report's reports show up in LagLens snapshots for debugging: its own work (scans, recap builds), so a hitch can be traced to it or ruled out.
+
 Everything stays on your computer, in `ProgressReportDB`. Nothing is sent to anyone unless you click Share or type `/progress share`, and then only the one message you chose.
 
 <!-- feature-status:start -->

@@ -4,7 +4,7 @@
 ## Author: ViperXpyro
 ## Version: @project-version@
 ## SavedVariables: ProgressReportDB
-## OptionalDeps: Attune
+## OptionalDeps: Attune, LagLens
 ## IconTexture: Interface\AddOns\ProgressReport\Icon
 ## AddonCompartmentFunc: ProgressReport_OnCompartmentClick
 ## Category: Other
@@ -24,6 +24,7 @@ Snapshots.lua
 Settings.lua
 Demo.lua
 WhatsNew.lua
+LagLensReports.lua
 #@do-not-package@
 DemoShots.lua
 #@end-do-not-package@
