@@ -4,6 +4,8 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-29
+
 ### Added
 - **Attune support:** with the Attune addon installed, each attunement or dungeon quest chain it finishes is a milestone and a win ("Attuned: Molten Core"); raid attunements rank near the top of your top wins. What a character had already finished counts as its starting point, not as news.
 - **LagLens reports:** with the LagLens addon installed, Progress Report tells it how often it scans professions, checks targets, logs events and builds a recap (and how long a slow recent one took), so a hitch can be traced. Nothing is sent anywhere, and nothing changes without LagLens.
