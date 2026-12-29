@@ -17,15 +17,24 @@ local CHANNELS = {
   { id = "RAID", text = "Raid", ok = function() return IsInRaid() end, why = "you're not in a raid." },
 }
 
+-- text: one line, or a list of lines (a recap), all posted in order from the one click. In the demo tour
+-- the lines are only shown to the player.
 local function Send(text, chan, target)
+  local lines = type(text) == "table" and text or { text }
+  if ns.demo then
+    ns.Print(chan == "WHISPER" and "the whisper would say:" or (chan:lower() .. " chat would show:"))
+    for _, line in ipairs(lines) do DEFAULT_CHAT_FRAME:AddMessage(ns.Plain(line)) end
+  end
   if ns.DemoBlocked("nothing is sent to chat") then return end
-  text = ns.Plain(text)
-  if #text > 255 then text = text:sub(1, 252) .. "..." end
   local send = (C_ChatInfo and C_ChatInfo.SendChatMessage) or SendChatMessage
-  send(text, chan, nil, target)
+  for _, line in ipairs(lines) do
+    line = ns.Plain(line)
+    if #line > 255 then line = line:sub(1, 252) .. "..." end
+    send(line, chan, nil, target)
+  end
 end
 
--- where: guild, party, raid, whisper (target or ask), copy.
+-- where: guild, party, raid, whisper (target or ask), copy. text: a line or a list of lines.
 function ns.ShareTo(where, text, target)
   where = (where or ""):upper()
   if where == "WHISPER" then
@@ -34,7 +43,7 @@ function ns.ShareTo(where, text, target)
     Send(text, "WHISPER", target)
     return
   elseif where == "COPY" then
-    return ns.ShowCopy(text)
+    return ns.ShowCopy(type(text) == "table" and table.concat(text, "\n") or text)
   end
   for _, ch in ipairs(CHANNELS) do
     if ch.id == where then

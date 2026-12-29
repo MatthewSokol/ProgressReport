@@ -289,6 +289,20 @@ local function Fit(head, parts)
 end
 ns.Fit = Fit
 
+-- "Label: a, b, c, +2 more": the first few items, each whole, kept short enough to read in chat.
+local function ListLine(label, items)
+  local out, shown = label .. ": ", 0
+  for i, item in ipairs(items) do
+    local add = (i == 1 and "" or ", ") .. ns.Plain(item)
+    if i > 4 or (i > 1 and #out + #add > 200) then break end
+    out, shown = out .. add, i
+  end
+  if shown < #items then out = out .. (", +%d more"):format(#items - shown) end
+  return out
+end
+
+-- The recap for chat, as a list of short lines (like a damage meter's report): a title, then at most one
+-- line each for levels, first clears, milestones and the rest. A single line of news joins the title.
 function ns.ShareText(scope, periodId)
   local a, b = ns.Range(periodId)
   local s = ns.Summarize(scope, a, b)
@@ -297,29 +311,35 @@ function ns.ShareText(scope, periodId)
     or (scope == "realm" and ((c.realm or "") ~= "" and ("My %s characters on %s"):format(c.faction or "", c.realm)
       or ("My %s characters"):format(c.faction or "")))
     or "My characters"
-  local parts = {}
+  local lines, clears, wins, also = {}, {}, {}, {}
   if s.levels > 0 then
-    parts[#parts + 1] = (scope == "char") and ("+%d level%s (now %d)"):format(s.levels, s.levels == 1 and "" or "s", c.level or 0)
-      or ("+%d levels"):format(s.levels)
+    lines[1] = (scope == "char") and ("Levels: +%d (now %d)"):format(s.levels, c.level or 0)
+      or ("Levels: +%d across %d character%s"):format(s.levels, #s.levelRows, #s.levelRows == 1 and "" or "s")
   end
   for _, cl in ipairs(SortedClears(s)) do
     if #cl.first > 0 then
-      parts[#parts + 1] = (scope == "char" or #cl.first == 1) and ("first clear: " .. cl.inst)
-        or ("first clear: %s (%d characters)"):format(cl.inst, #cl.first)
+      clears[#clears + 1] = #cl.first == 1 and cl.inst or ("%s (%d characters)"):format(cl.inst, #cl.first)
     end
   end
+  if #clears > 0 then lines[#lines + 1] = ListLine("First clears", clears) end
   for _, w in ipairs(s.wins) do
     if w.kind == "raid" or w.kind == "cap" or w.kind == "skill" or w.kind == "rep" or w.kind == "gold"
       or w.kind == "attune" then
-      parts[#parts + 1] = (scope == "char") and w.text or (w.who .. ": " .. w.text)
+      wins[#wins + 1] = (scope == "char") and w.text or (w.who .. ": " .. w.text)
     end
   end
-  if s.skillups > 0 then parts[#parts + 1] = ("+%d profession skill-ups"):format(s.skillups) end
-  if s.money > 0 then parts[#parts + 1] = ns.MoneyText(s.money, true) end
-  if s.quests > 0 then parts[#parts + 1] = ("%d quests"):format(s.quests) end
-  if #parts == 0 then parts[1] = "just getting started" end
+  if #wins > 0 then lines[#lines + 1] = ListLine("Milestones", wins) end
+  if s.skillups > 0 then also[#also + 1] = ("+%d profession skill-ups"):format(s.skillups) end
+  if s.money > 0 then also[#also + 1] = ns.MoneyText(s.money, true) end
+  if s.quests > 0 then also[#also + 1] = ("%d quest%s"):format(s.quests, s.quests == 1 and "" or "s") end
+  if #also > 0 then lines[#lines + 1] = ListLine("Also", also) end
   local p = ns.PERIOD_BY_ID[periodId] or ns.PERIOD_BY_ID.thisweek
-  return Fit(who .. ", " .. p.share .. ": ", parts)
+  local title = ns.Plain(("[Progress Report] %s, %s"):format(who, p.share))
+  if #lines == 0 then return { title .. ": just getting started" } end
+  if #lines == 1 then return { title .. " - " .. lines[1] } end
+  for i, line in ipairs(lines) do lines[i] = "- " .. line end
+  table.insert(lines, 1, title)
+  return lines
 end
 
 function ns.WinShareText(name, text, t)

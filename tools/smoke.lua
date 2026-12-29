@@ -144,19 +144,37 @@ local col = ns.ColumnText(realm)
 EXPECT("realm column lists the shared clear", col:find("Shadowfang Keep: 2 chars", 1, true) ~= nil, col)
 
 -- Sharing
-local text = ns.ShareText("char", "thisweek")
-EXPECT("share text fits a chat line", #text <= 255, #text)
+local lines = ns.ShareText("char", "thisweek")
+local text = table.concat(lines, "\n")
+print(text)
+EXPECT("recap share is a title and up to 4 short lines", #lines >= 3 and #lines <= 5, #lines)
+EXPECT("title line has only who and when", lines[1] == "[Progress Report] Aldren, this week", lines[1])
+for i, line in ipairs(lines) do EXPECT("share line " .. i .. " fits a chat line", #line <= 255, #line) end
 EXPECT("share text has no escape codes", not text:find("|", 1, true), text)
-EXPECT("share text names the clear", text:find("first clear: Shadowfang Keep", 1, true) ~= nil, text)
-local acctText = ns.ShareText("account", "thisweek")
+EXPECT("share text names the clear", text:find("- First clears: Shadowfang Keep", 1, true) ~= nil, text)
+local acctText = table.concat(ns.ShareText("account", "thisweek"), "\n")
+print(acctText)
 EXPECT("account share counts characters", acctText:find("Shadowfang Keep (2 characters)", 1, true) ~= nil, acctText)
+ns.view.period = "thisweek"
 SLASH("share guild")
 EXPECT("/progress share guild posts to guild", STUB_SENT[1] and STUB_SENT[1].chan == "GUILD", STUB_SENT[1] and STUB_SENT[1].chan)
+EXPECT("one press posts every line, in order", #STUB_SENT == #lines and STUB_SENT[#lines].msg == lines[#lines], #STUB_SENT)
 STUB_GUILD = false
 SLASH("share guild")
-EXPECT("no guild, no post", #STUB_SENT == 1 and LAST_CHAT:find("not in a guild", 1, true) ~= nil, LAST_CHAT)
+EXPECT("no guild, no post", #STUB_SENT == #lines and LAST_CHAT:find("not in a guild", 1, true) ~= nil, LAST_CHAT)
 SLASH("share whisper Brisa account")
-EXPECT("whisper share", STUB_SENT[2] and STUB_SENT[2].chan == "WHISPER" and STUB_SENT[2].target == "Brisa")
+local w = STUB_SENT[#lines + 1]
+EXPECT("whisper share", w and w.chan == "WHISPER" and w.target == "Brisa" and STUB_SENT[#STUB_SENT].target == "Brisa")
+-- Long lists end in "+N more"; a week with one kind of news is one line.
+local realSummarize = ns.Summarize
+local fake = { levels = 0, levelRows = {}, clears = {}, wins = {}, skills = {}, skillups = 0, money = 0, quests = 0 }
+for i = 1, 9 do fake.wins[i] = { t = i, kind = "raid", text = "First kill: A Boss With A Long Name " .. i, who = "Aldren" } end
+ns.Summarize = function() return fake end
+local one = ns.ShareText("char", "thisweek")
+EXPECT("one kind of news is one line, cut with +N more", #one == 1 and #one[1] <= 255 and one[1]:find(", +5 more", 1, true) ~= nil, one[1])
+fake.wins = {}
+EXPECT("an empty week still says something", ns.ShareText("char", "thisweek")[1]:find("just getting started", 1, true) ~= nil)
+ns.Summarize = realSummarize
 SLASH("share whisper")
 EXPECT("whisper without a name asks", STUB_POPUP and STUB_POPUP.which == "PROGRESSREPORT_WHISPER")
 SLASH("share copy")

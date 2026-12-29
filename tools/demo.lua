@@ -60,6 +60,8 @@ ns.ShareTo("GUILD", "hello")
 SLASH("share guild")
 ns.ShareTo("WHISPER", "hello", "Brisa")
 EXPECT("guard: no chat sent in the demo", #STUB_SENT == sent, #STUB_SENT)
+ns.ShareTo("GUILD", { "line one", "line two" })
+EXPECT("guard: a list of lines isn't sent either", #STUB_SENT == sent, #STUB_SENT)
 EXPECT("guard says why", LAST_CHAT:find("during the demo tour", 1, true) ~= nil, LAST_CHAT)
 local shots = STUB_SHOTS
 ns.TakeSnapshot("Demo moment")

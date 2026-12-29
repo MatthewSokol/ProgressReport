@@ -6,7 +6,8 @@ local ADDON, ns = ...
 
 ns.WhatsNew = {
   { v = "1.2.0",
-    "Attune: each attunement or dungeon quest chain it finishes is now a milestone and a win." },
+    "Attune: each attunement or dungeon quest chain it finishes is now a milestone and a win.",
+    "Share posts your recap as a few short lines instead of one long one." },
   { v = "1.1.0",
     "New: /progress demo, a two-minute tour of every feature with a made-up account.",
     "This popup: what's new after each update, with a button for the tour." },

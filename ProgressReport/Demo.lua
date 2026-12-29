@@ -149,9 +149,9 @@ local STEPS = {
     "Settings picks how often: every week, 2 weeks, month, both, or never.",
     "/progress popup shows it any time." } },
   { key = "share", title = "Share your wins", frame = "ProgressReportFrame", setup = Recap("thisweek"), lines = {
-    "Share... (bottom left) posts this period's wins to guild, party, raid or a whisper.",
+    "Share... (bottom left) posts this period's wins to guild, party, raid or a whisper, as a few short lines.",
     "Each [Share] link in the Timeline shares that one win. Copy text gives a recap for Discord.",
-    "In the tour nothing is sent: try Share..., then Copy text to see the recap." } },
+    "In the tour nothing is sent: try Share... and pick a chat to see the lines it would post." } },
   { key = "snaps", title = "Landmark snapshots", frame = "ProgressReportSnapsFrame", setup = Gallery, lines = {
     "Snapshots keep a big moment: level, gold, zone, professions and gear (hover the links).",
     "Take one with Take snapshot, /progress snap Hit 60!, a key binding, or at milestones.",
