@@ -6,6 +6,8 @@ starts, so it always holds everything the next release needs tested. Cut a relea
 
 **Waiting since the last release** (1.1.0): **3 changes, 13 rows** (2.2.19 to 2.2.21). 2.3 holds 1.1.0's unplayed rows as backlog.
 
+**In Beta:** 1.2.0 (CurseForge file 10718268, uploaded 2026-12-29 on the user's go-ahead, before the first screenshots in 2.2.19.5 and 2.2.21.2). Promote after 3 days of play with no errors and its release rows ticked; its deadline is 2027-01-05.
+
 **Build under test:** `<commit>` (`git describe --tags`), stamped `<date>`. A fix sends the build back to
 stage 1: restamp it, untick stage 1, the smoke rows and every row the fix touches.
 
