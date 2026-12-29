@@ -27,7 +27,7 @@ New here? Type `/progress demo` for a two-minute tour of every feature, with a m
 - **First clears and raid kills:** the last boss of each dungeon counts as a clear, and every raid boss counts, the first time each character kills it.
 - **Milestones:** every 10 levels and max level, gold peaks (10g, 100g, 1,000g, 5,000g), profession ranks (75, 150, 225, 300), reputation Honored, Revered and Exalted, first clears and first raid kills. Each one appears in the timeline, with an optional chat line only you see.
 - **Attune support:** with the Attune addon installed, every attunement and dungeon quest chain it finishes is a milestone too ("Attuned: Molten Core"), and raid attunements show in your top wins. Progress Report only reads Attune's data.
-- **Share your wins:** the **Share** button (Guild, Party, Raid, Whisper..., Copy text...), the **[Share]** link next to any win in the timeline, or `/progress share`. Copy text gives you the whole recap to paste into Discord.
+- **Share your wins:** the **Share** button (Guild, Party, Raid, Whisper..., Copy text...), the **[Share]** link next to any win in the timeline, or `/progress share`. A recap posts as up to five short lines (levels, first clears, milestones), not a wall of text. Copy text gives you the whole recap to paste into Discord.
 - **Landmark snapshots:** capture your character at a big moment with the **Snapshot** button, `/progress snap Hit 60!`, a key binding, or automatically at milestones. A snapshot keeps your level, gold, zone, professions, equipped gear and average item level, plus an optional screenshot. The gallery (`/progress snaps`) shows each one with hoverable gear links.
 
 ## Screenshots
@@ -80,7 +80,7 @@ Options → AddOns → Progress Report, or `/progress settings`:
 
 With LagLens installed (optional), Progress Report's reports show up in LagLens snapshots for debugging: its own work (scans, recap builds), so a hitch can be traced to it or ruled out.
 
-Everything stays on your computer, in `ProgressReportDB`. Nothing is sent to anyone unless you click Share or type `/progress share`, and then only the one message you chose.
+Everything stays on your computer, in `ProgressReportDB`. Nothing is sent to anyone unless you click Share or type `/progress share`, and then only the recap or win you chose.
 
 <!-- feature-status:start -->
 ## Feature status

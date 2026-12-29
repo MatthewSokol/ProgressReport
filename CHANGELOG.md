@@ -8,6 +8,10 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 - **Attune support:** with the Attune addon installed, each attunement or dungeon quest chain it finishes is a milestone and a win ("Attuned: Molten Core"); raid attunements rank near the top of your top wins. What a character had already finished counts as its starting point, not as news.
 - **LagLens reports:** with the LagLens addon installed, Progress Report tells it how often it scans professions, checks targets, logs events and builds a recap (and how long a slow recent one took), so a hitch can be traced. Nothing is sent anywhere, and nothing changes without LagLens.
 
+### Changed
+- **Shared recaps are easier to read:** Share and `/progress share` post a title and up to four short lines (levels, first clears, milestones, the rest) instead of one long line. Long lists show the first few and "+N more". A single win or snapshot is still one line.
+- **Demo tour:** Share... shows you the lines it would post; still nothing is sent.
+
 ## [1.1.0] - 2026-12-19
 
 ### Added

@@ -24,13 +24,13 @@ Pipeline: `.devroutine/pipeline.json`, run with the dev-routine skill (`pipeline
 | firsts | Top wins: a raid clear and a dungeon cleared by 2 characters | Top wins |
 | milestones | The Timeline with milestones and snapshots | Timeline |
 | popup | The weekly pop-up ("Your week in review") | Weekly pop-up |
-| share | The Share... button and [Share] links (nothing is sent) | - |
+| share | The Share... button and [Share] links (nothing is sent; picking a chat prints the lines it would post) | Shared recap |
 | snaps | The snapshot gallery with gear links | Gallery |
 | start | How to start for real and replay the tour | - |
 
 ## Rules for this addon
 
-- Chat is sent only when the player clicks Share, a [Share] link, or types `/progress share`: one message per press, never on a timer or event. Milestone announcements are local `AddMessage` lines only the player sees.
+- Chat is sent only when the player clicks Share, a [Share] link, or types `/progress share`: one press posts one recap (at most 5 short lines, all sent at once) or one win (1 line), never on a timer or event. Milestone announcements are local `AddMessage` lines only the player sees.
 - No `COMBAT_LOG_EVENT_UNFILTERED`: boss kills come from `ENCOUNTER_END`, `BOSS_KILL` and the player's target dying.
 - Register events through `ns.RegisterEvents(frame, events)`: an event this client doesn't have is skipped instead of stopping the file from loading.
 - Chat logging (`/progress log off|basic|verbose`) defaults to off on every build; only a choice the player made is saved, and it's never reset.

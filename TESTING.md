@@ -4,7 +4,7 @@ A standing checklist, like a CI pipeline: each stage is a gate, and nothing ship
 on the **same build**. It fills as work happens. Each unit of work adds its own group under 2.2 when it
 starts, so it always holds everything the next release needs tested. Cut a release when it gets too long.
 
-**Waiting since the last release** (1.1.0): **2 changes, 8 rows** (2.2.19 and 2.2.20). 2.3 holds 1.1.0's unplayed rows as backlog.
+**Waiting since the last release** (1.1.0): **3 changes, 13 rows** (2.2.19 to 2.2.21). 2.3 holds 1.1.0's unplayed rows as backlog.
 
 **Build under test:** `<commit>` (`git describe --tags`), stamped `<date>`. A fix sends the build back to
 stage 1: restamp it, untick stage 1, the smoke rows and every row the fix touches.
@@ -77,7 +77,7 @@ The release needs **zero open problems**.
 - [ ] 2.2.1.11 [beta] [P3] Weekly pop-up: the first login of a character in a new week shows last week's recap once; a relog or `/reload` the same week doesn't show it again; another character shows it once too
 - [ ] 2.2.1.12 [release] [P3] Pop-up frequency: Never stops it; Every month shows it at the first login of a new month; `/progress popup` shows it now whatever the setting
 - [ ] 2.2.1.13 [release] [P3] Week definition: switching between Monday to Sunday, Sunday to Saturday, Weekly reset and Rolling 7 days changes the This week and Last week date ranges in the window header; This month and Last month stay calendar months
-- [ ] 2.2.1.14 [beta] [P3] Share → Guild posts one line with this character's wins to guild chat
+- [ ] 2.2.1.14 [beta] [P3] Share → Guild posts this character's wins to guild chat (since 1.2.0 as several lines: 2.2.21.1)
 - [ ] 2.2.1.15 [backlog] [P4] Share → Party and Raid post to that chat; with no group they say you're not in one instead of sending
 - [ ] 2.2.1.16 [release] [P3] Share → Whisper... asks for a name and whispers it; `/progress share whisper <name>` does the same
 - [ ] 2.2.1.17 [release] [P3] Share → Copy text... shows the full recap selected, ready for Ctrl+C
@@ -110,6 +110,16 @@ The release needs **zero open problems**.
 - [ ] 2.2.20.1 [beta] [P1] With LagLens on, play a minute, then `/laglens api`: ProgressReport is listed with counts (skillscan, targetcheck, logentry, summarize) and its state (chars, logEntries, snapshots, summarizeWorstMs); no Lua errors
 - [ ] 2.2.20.2 [release] [P2] A few days of play: LagLens's saved data shows no snapshot with ProgressReport in `cpu.top`, no watch trigger for it, and a low `watchLog` maxMs
 - [ ] 2.2.20.3 [backlog] [P4] With LagLens disabled, Progress Report loads and works as before
+</details>
+
+<details open>
+<summary><b>2.2.21 Shared recaps as short lines</b> · 0 / 5</summary>
+
+- [ ] 2.2.21.1 [beta] [P1] Share... → This character → Guild (or Party) posts a "[Progress Report] <name>, this week" title, then up to 4 lines starting with "- " (Levels, First clears, Milestones, Also), in that order, all of them arriving; no Lua errors
+- [ ] 2.2.21.2 [beta] [P1] First screenshot: `/progress demo share`, then Share... → a chat: the lines it would post show in your chat window with made-up names, in `docs/screenshots/`
+- [ ] 2.2.21.3 [release] [P2] Whisper... sends the same lines to one player, in order
+- [ ] 2.2.21.4 [release] [P3] Whole account: milestones name the character, and long lists end in "+N more"
+- [ ] 2.2.21.5 [backlog] [P4] A [Share] link on one win still posts a single line
 </details>
 
 <details open>
