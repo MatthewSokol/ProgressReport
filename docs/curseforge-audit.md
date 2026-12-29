@@ -41,4 +41,11 @@ Every change made to this project's CurseForge pages through the browser: the pl
 - **Backup:** `docs/curseforge-backup/2026-12-20/general-slug.json`: name, slug, summary and categories as read at 23:32:36 UTC, before the change.
 - **Done:** signed in and project 1849379 checked first; only the slug field changed; Save at 23:32:51 UTC ("Changes saved successfully"). Reloaded: the slug reads `progress-report`, the name is unchanged.
 - **Old URL:** at 23:33 UTC the public site still served the old slug and showed 404 for the new one (public pages lag); rechecked below.
+- **Rechecked 2026-12-29 22:06 UTC:** the new URL `/wow/addons/progress-report` opens the project.
 - **Validation:** pending: the user checks the new URL in incognito.
+
+## 2026-12-29: optional dependencies (project 1849379)
+
+- **Plan:** https://claude.ai/artifact/H61NZ28sScGsT3pS6q6nbE, rows 1.1-1.4: LagLens (1888231) and Attune (414434) as Optional Dependency, as default relations and on the 1.2.0 file (10718268).
+- **Approved:** pending.
+- **Backup:** `docs/curseforge-backup/2026-12-29/relations.json`: no default relations, read 22:06:19 UTC.
