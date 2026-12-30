@@ -47,5 +47,12 @@ Every change made to this project's CurseForge pages through the browser: the pl
 ## 2026-12-29: optional dependencies (project 1849379)
 
 - **Plan:** https://claude.ai/artifact/H61NZ28sScGsT3pS6q6nbE, rows 1.1-1.4: LagLens (1888231) and Attune (414434) as Optional Dependency, as default relations and on the 1.2.0 file (10718268).
-- **Approved:** pending.
+- **Approved:** all 4 rows ticked and "Proceed with UI driven update" clicked 2026-12-30 09:28:01 UTC (ticked content matched each row), and "Yes, go ahead" in chat.
 - **Backup:** `docs/curseforge-backup/2026-12-29/relations.json`: no default relations, read 22:06:19 UTC.
+- **Done (2026-12-30, sign-in and project id checked first):**
+  - 1.1, 1.2: default relations LagLens and Attune, Optional Dependency, saved 09:29:00 UTC ("Changes saved successfully"); a reload lists both.
+  - 1.3, 1.4: the same two on file 10718268, submitted by 09:29:59 UTC ("Project file updated successfully"); the server lists both (type 2, optional).
+  - Side effect: submitting the file form re-saved its changelog as HTML instead of Markdown. The words are unchanged and the public file page renders it properly. Nothing else on the file changed (server state compared before and after).
+- **Not done:** nothing.
+- **Public pages:** at 09:30 UTC the relations weren't showing yet (they lag).
+- **Validation:** https://claude.ai/artifact/UgAz6v29t718V7WqisGLZ9, pending the user's check; it also covers the slug change of 2026-12-20.
