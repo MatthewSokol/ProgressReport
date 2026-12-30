@@ -4,9 +4,7 @@ A standing checklist, like a CI pipeline: each stage is a gate, and nothing ship
 on the **same build**. It fills as work happens. Each unit of work adds its own group under 2.2 when it
 starts, so it always holds everything the next release needs tested. Cut a release when it gets too long.
 
-**Waiting since the last release** (1.1.0): **3 changes, 13 rows** (2.2.19 to 2.2.21). 2.3 holds 1.1.0's unplayed rows as backlog.
-
-**In Beta:** 1.2.0 (CurseForge file 10718268, uploaded 2026-12-29 on the user's go-ahead, before the first screenshots in 2.2.19.5 and 2.2.21.2). Promote after 3 days of play with no errors and its release rows ticked; its deadline is 2027-01-05.
+**Waiting since the last release** (1.2.0): **0 changes, 0 rows**. 2.3 holds the unplayed rows of 1.1.0 and 1.2.0 as backlog.
 
 **Build under test:** `<commit>` (`git describe --tags`), stamped `<date>`. A fix sends the build back to
 stage 1: restamp it, untick stage 1, the smoke rows and every row the fix touches.
@@ -97,35 +95,7 @@ The release needs **zero open problems**.
 </details>
 
 <details open>
-<summary><b>2.2.19 Attune attunements are milestones</b> · 0 / 5</summary>
-
-- [ ] 2.2.19.1 [beta] [P1] With Attune loaded, log in on a character that already has attunements: no "Attuned:" lines appear for them (they're its starting point), and no Lua errors
-- [ ] 2.2.19.2 [beta] [P1] Finish a step that completes an attunement or dungeon quest chain in Attune: within about 15 seconds an "Attuned: <name>" milestone line shows in chat (if announcements are on) and in the Timeline, with Attune's icon
-- [ ] 2.2.19.3 [release] [P2] A raid attunement shows in Top wins; Share... includes "Attuned: <name>"
-- [ ] 2.2.19.4 [backlog] [P4] With Attune disabled, Progress Report loads and works as before
-- [ ] 2.2.19.5 [beta] [P1] First screenshot: an "Attuned: <name>" milestone in the recap Timeline (or Top wins), names hidden, in `docs/screenshots/`
-</details>
-
-<details open>
-<summary><b>2.2.20 LagLens reports</b> · 0 / 3</summary>
-
-- [ ] 2.2.20.1 [beta] [P1] With LagLens on, play a minute, then `/laglens api`: ProgressReport is listed with counts (skillscan, targetcheck, logentry, summarize) and its state (chars, logEntries, snapshots, summarizeWorstMs); no Lua errors
-- [ ] 2.2.20.2 [release] [P2] A few days of play: LagLens's saved data shows no snapshot with ProgressReport in `cpu.top`, no watch trigger for it, and a low `watchLog` maxMs
-- [ ] 2.2.20.3 [backlog] [P4] With LagLens disabled, Progress Report loads and works as before
-</details>
-
-<details open>
-<summary><b>2.2.21 Shared recaps as short lines</b> · 0 / 5</summary>
-
-- [ ] 2.2.21.1 [beta] [P1] Share... → This character → Guild (or Party) posts a "[Progress Report] <name>, this week" title, then up to 4 lines starting with "- " (Levels, First clears, Milestones, Also), in that order, all of them arriving; no Lua errors
-- [ ] 2.2.21.2 [beta] [P1] First screenshot: `/progress demo share`, then Share... → a chat: the lines it would post show in your chat window with made-up names, in `docs/screenshots/`
-- [ ] 2.2.21.3 [release] [P2] Whisper... sends the same lines to one player, in order
-- [ ] 2.2.21.4 [release] [P3] Whole account: milestones name the character, and long lists end in "+N more"
-- [ ] 2.2.21.5 [backlog] [P4] A [Share] link on one win still posts a single line
-</details>
-
-<details open>
-<summary><b>2.3 Testing backlog: shipped in 1.1.0 before they were played (queued in Mod Todo)</b> · 0 / 7</summary>
+<summary><b>2.3 Testing backlog: shipped in 1.1.0 and 1.2.0 before they were played (queued in Mod Todo)</b> · 0 / 15</summary>
 
 - [ ] 2.3.1 [backlog] [P2] `/progress` on a period with several wins: the Timeline lists them from the top of its pane, newest first, and the mouse wheel scrolls to older ones
 - [ ] 2.3.2 [backlog] [P2] After `/reload` on the fixed build, a character that has played since 1.0.0 shows net gold for This week that matches what it earned or spent since the reload (not 0, not its whole balance)
@@ -134,6 +104,14 @@ The release needs **zero open problems**.
 - [ ] 2.3.5 [backlog] [P2] After the upgrade, a few seconds after login (after the weekly recap if it shows): the What's new popup lists 1.1.0; Take the tour starts the tour; it doesn't show again after `/reload`
 - [ ] 2.3.6 [backlog] [P3] `/progress whatsnew` shows the popup again; Escape and Close close it
 - [ ] 2.3.7 [backlog] [P4] A fresh install (`<env> profile clean`) shows the Welcome popup once, with Take the tour
+- [ ] 2.3.8 [backlog] [P2] Share... → This character → Guild (or Party) posts a title, then up to 4 lines starting with "- " (Levels, First clears, Milestones, Also), in order, all of them arriving
+- [ ] 2.3.9 [backlog] [P2] First screenshot: `/progress demo share`, then Share... → a chat: the lines show in your chat window with made-up names, in `docs/screenshots/`
+- [ ] 2.3.10 [backlog] [P2] First screenshot: `/progress demo milestones`: "Attuned: Razorfen Downs" in the Timeline, in `docs/screenshots/`
+- [ ] 2.3.11 [backlog] [P3] Whisper... sends the same recap lines to one player, in order
+- [ ] 2.3.12 [backlog] [P3] Share... → Whole account: milestones name the character, and long lists end in "+N more"
+- [ ] 2.3.13 [backlog] [P3] After a raid attunement, it shows in Top wins and Share... includes "Attuned: <name>"
+- [ ] 2.3.14 [backlog] [P4] A [Share] link on one win still posts a single line
+- [ ] 2.3.15 [backlog] [P4] With Attune and LagLens disabled, Progress Report loads and works as before
 </details>
 
 <details>

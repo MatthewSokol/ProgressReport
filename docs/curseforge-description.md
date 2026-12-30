@@ -71,6 +71,8 @@ Everything stays on your computer, in `ProgressReportDB`. Nothing is sent to any
 
 ### Released
 
+- **Attune support:** with the Attune addon installed, each attunement or dungeon quest chain it finishes is a milestone and a win ("Attuned: Molten Core"); raid attunements rank near the top of your top wins. What a character had already finished counts as its starting point, not as news.
+- **LagLens reports:** with the LagLens addon installed, Progress Report tells it how often it scans professions, checks targets, logs events and builds a recap (and how long a slow recent one took), so a hitch can be traced. Nothing is sent anywhere, and nothing changes without LagLens.
 - **Demo tour** (`/progress demo`): a two-minute walk through every feature with a made-up account in the real windows, marked DEMO. Nothing is sent to chat, no screenshot is taken and nothing is saved while it runs.
 - **Welcome and What's new popups:** a short welcome after a fresh install, and the highlights after an update, each with a Take the tour button. `/progress whatsnew` shows it again.
 - Recap window (`/progress`): your progress for this week, last week, the last 7 or 30 days, this month, last month or all time, side by side for this character, this realm and faction, and your whole account.
