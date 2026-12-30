@@ -62,33 +62,33 @@ The release needs **zero open problems**.
 </details>
 
 <details open>
-<summary><b>2.2.1 Weekly recap first build</b> · 0 / 27</summary>
+<summary><b>2.2.1 Weekly recap first build (shipped in 1.0.0: testing backlog)</b> · 0 / 27</summary>
 
-- [ ] 2.2.1.1 [beta] [P3] Loads without Lua errors on a fresh install and after `/reload`
-- [ ] 2.2.1.2 [beta] [P3] `/progress`, `/preport` and the Toggle Progress Report key binding each open and close the window
-- [ ] 2.2.1.3 [release] [P3] The period dropdown switches between This week, Last week, Last 7 days, Last 30 days, This month, Last month and All time, and the numbers change to match
-- [ ] 2.2.1.4 [beta] [P3] Three columns show: this character, this realm and faction, and the account, with your other characters' progress in the last two
-- [ ] 2.2.1.5 [release] [P3] Level-up: gaining a level adds +1 level (and the XP) to all three columns and a line in the timeline
-- [ ] 2.2.1.6 [release] [P3] Gold: earning or spending gold changes the net gold for the period by that amount
-- [ ] 2.2.1.7 [release] [P3] Profession skill-up: a skill-up shows under skill-ups with the profession and its new rank
-- [ ] 2.2.1.8 [beta] [P3] Dungeon first clear: killing a dungeon's last boss (e.g. Archmage Arugal in Shadowfang Keep) adds a first clear; on a second character the account column says "2 characters cleared"
+- [ ] 2.2.1.1 [backlog] [P3] Loads without Lua errors on a fresh install and after `/reload`
+- [ ] 2.2.1.2 [backlog] [P3] `/progress`, `/preport` and the Toggle Progress Report key binding each open and close the window
+- [ ] 2.2.1.3 [backlog] [P3] The period dropdown switches between This week, Last week, Last 7 days, Last 30 days, This month, Last month and All time, and the numbers change to match
+- [ ] 2.2.1.4 [backlog] [P3] Three columns show: this character, this realm and faction, and the account, with your other characters' progress in the last two
+- [ ] 2.2.1.5 [backlog] [P3] Level-up: gaining a level adds +1 level (and the XP) to all three columns and a line in the timeline
+- [ ] 2.2.1.6 [backlog] [P3] Gold: earning or spending gold changes the net gold for the period by that amount
+- [ ] 2.2.1.7 [backlog] [P3] Profession skill-up: a skill-up shows under skill-ups with the profession and its new rank
+- [ ] 2.2.1.8 [backlog] [P3] Dungeon first clear: killing a dungeon's last boss (e.g. Archmage Arugal in Shadowfang Keep) adds a first clear; on a second character the account column says "2 characters cleared"
 - [ ] 2.2.1.9 [backlog] [P4] Raid boss: a first raid boss kill shows as a first kill and a milestone
-- [ ] 2.2.1.10 [release] [P3] Milestones: reaching a level that's a multiple of 10 (or a gold peak or profession rank) adds a milestone and, with announcements on, a chat line only you see
-- [ ] 2.2.1.11 [beta] [P3] Weekly pop-up: the first login of a character in a new week shows last week's recap once; a relog or `/reload` the same week doesn't show it again; another character shows it once too
-- [ ] 2.2.1.12 [release] [P3] Pop-up frequency: Never stops it; Every month shows it at the first login of a new month; `/progress popup` shows it now whatever the setting
-- [ ] 2.2.1.13 [release] [P3] Week definition: switching between Monday to Sunday, Sunday to Saturday, Weekly reset and Rolling 7 days changes the This week and Last week date ranges in the window header; This month and Last month stay calendar months
-- [ ] 2.2.1.14 [beta] [P3] Share → Guild posts this character's wins to guild chat (since 1.2.0 as several lines: 2.2.21.1)
+- [ ] 2.2.1.10 [backlog] [P3] Milestones: reaching a level that's a multiple of 10 (or a gold peak or profession rank) adds a milestone and, with announcements on, a chat line only you see
+- [ ] 2.2.1.11 [backlog] [P3] Weekly pop-up: the first login of a character in a new week shows last week's recap once; a relog or `/reload` the same week doesn't show it again; another character shows it once too
+- [ ] 2.2.1.12 [backlog] [P3] Pop-up frequency: Never stops it; Every month shows it at the first login of a new month; `/progress popup` shows it now whatever the setting
+- [ ] 2.2.1.13 [backlog] [P3] Week definition: switching between Monday to Sunday, Sunday to Saturday, Weekly reset and Rolling 7 days changes the This week and Last week date ranges in the window header; This month and Last month stay calendar months
+- [ ] 2.2.1.14 [backlog] [P3] Share → Guild posts this character's wins to guild chat (since 1.2.0 as several lines: 2.3.8)
 - [ ] 2.2.1.15 [backlog] [P4] Share → Party and Raid post to that chat; with no group they say you're not in one instead of sending
-- [ ] 2.2.1.16 [release] [P3] Share → Whisper... asks for a name and whispers it; `/progress share whisper <name>` does the same
-- [ ] 2.2.1.17 [release] [P3] Share → Copy text... shows the full recap selected, ready for Ctrl+C
+- [ ] 2.2.1.16 [backlog] [P3] Share → Whisper... asks for a name and whispers it; `/progress share whisper <name>` does the same
+- [ ] 2.2.1.17 [backlog] [P3] Share → Copy text... shows the full recap selected, ready for Ctrl+C
 - [ ] 2.2.1.18 [backlog] [P4] The [Share] link next to a win in the timeline shares just that win
-- [ ] 2.2.1.19 [beta] [P3] The Snapshot button takes a snapshot: it appears in the gallery with your level, gold, zone, professions and gear
-- [ ] 2.2.1.20 [release] [P3] `/progress snap Hit 30!` takes a snapshot with that label, and the Take a snapshot key binding takes one too
+- [ ] 2.2.1.19 [backlog] [P3] The Snapshot button takes a snapshot: it appears in the gallery with your level, gold, zone, professions and gear
+- [ ] 2.2.1.20 [backlog] [P3] `/progress snap Hit 30!` takes a snapshot with that label, and the Take a snapshot key binding takes one too
 - [ ] 2.2.1.21 [backlog] [P4] Auto snapshot: with Major milestones, a first clear or every-10-levels milestone adds a snapshot by itself
-- [ ] 2.2.1.22 [release] [P3] Screenshots: with Manual snapshots only, a manual snapshot saves a screenshot (Screenshots folder) and an auto one doesn't; Never saves none
-- [ ] 2.2.1.23 [release] [P3] Gallery (`/progress snaps`): hovering a gear link shows the item tooltip; [Share] on a snapshot posts it
-- [ ] 2.2.1.24 [beta] [P3] Settings page: `/progress settings` and `/progress options` open it; every dropdown shows the current choice ticked, with a tooltip on each option, and the choice is kept after `/reload`
-- [ ] 2.2.1.25 [release] [P3] Chat logging: a fresh install starts at Off; `/progress log basic` and `/progress log off` change what shows; your saved level stays after `/reload`
+- [ ] 2.2.1.22 [backlog] [P3] Screenshots: with Manual snapshots only, a manual snapshot saves a screenshot (Screenshots folder) and an auto one doesn't; Never saves none
+- [ ] 2.2.1.23 [backlog] [P3] Gallery (`/progress snaps`): hovering a gear link shows the item tooltip; [Share] on a snapshot posts it
+- [ ] 2.2.1.24 [backlog] [P3] Settings page: `/progress settings` and `/progress options` open it; every dropdown shows the current choice ticked, with a tooltip on each option, and the choice is kept after `/reload`
+- [ ] 2.2.1.25 [backlog] [P3] Chat logging: a fresh install starts at Off; `/progress log basic` and `/progress log off` change what shows; your saved level stays after `/reload`
 - [ ] 2.2.1.26 [backlog] [P4] `/pr` opens the window when no other addon uses `/pr`; with an addon that uses `/pr`, `/pr` stays theirs and `/progress` still works
 - [ ] 2.2.1.27 [backlog] [P4] `/progress help` lists the commands; an unknown word says "Unknown command: /progress help lists them"
 
