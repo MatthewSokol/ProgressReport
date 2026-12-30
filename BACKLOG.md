@@ -6,7 +6,7 @@ Work to pick from. One line per item: `- [ ] **Title:** what and why (source; le
 
 - [ ] 0.1 P3 **Realm and account columns cut text short:** lines such as "Played 7h 26m" and "Boss kills 3 (1 raid)" end in "..." in the recap; widen or wrap them (listing screenshots, 2026-12-16; cosmetic)
 - [ ] 0.2 P3 **Old attunements shown as new:** when Attune recognises more finished attunements at a later login (seen 2026-12-23: 3 in the same second, about 8 seconds after login), they're announced as milestones. Make the first Attune scan of every session quiet, not only a character's first ever (saved data, 2026-12-30; patch)
-- [ ] 0.3 P2 **First screenshots of 1.2.0's features:** an Attune milestone (`/progress demo milestones`) and a shared recap (`/progress demo share`, Share..., pick a chat), then the README and gallery (release, 2026-12-30; none)
+- [ ] 0.3 P1 **First screenshots of 1.2.0's features:** `attune.png` and `share-chat.png`, then the README and gallery. Sitting booked for 2026-12-31 10:00 AM, steps page https://claude.ai/artifact/2YC9yqSrZFQDGZyyVFyfNm. It covers TESTING.md 2.3.9 and 2.3.10, which are out of Mod Todo's queue meanwhile: queue them again if the sitting is dropped (screenshot check, 2026-12-30; none)
 
 ## Next
 

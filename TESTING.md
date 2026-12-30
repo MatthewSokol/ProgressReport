@@ -105,8 +105,8 @@ The release needs **zero open problems**.
 - [ ] 2.3.6 [backlog] [P3] `/progress whatsnew` shows the popup again; Escape and Close close it
 - [ ] 2.3.7 [backlog] [P4] A fresh install (`<env> profile clean`) shows the Welcome popup once, with Take the tour
 - [ ] 2.3.8 [backlog] [P2] Share... → This character → Guild (or Party) posts a title, then up to 4 lines starting with "- " (Levels, First clears, Milestones, Also), in order, all of them arriving
-- [ ] 2.3.9 [backlog] [P2] First screenshot: `/progress demo share`, then Share... → a chat: the lines show in your chat window with made-up names, in `docs/screenshots/`
-- [ ] 2.3.10 [backlog] [P2] First screenshot: `/progress demo milestones`: "Attuned: Razorfen Downs" in the Timeline, in `docs/screenshots/`
+- [ ] 2.3.9 [backlog] [P1] First screenshot: `/progress demo share`, then Share... → a chat: the lines show in your chat window with made-up names, in `docs/screenshots/` (sitting booked 2026-12-31 10:00 AM)
+- [ ] 2.3.10 [backlog] [P1] First screenshot: `/progress demo milestones`: "Attuned: Razorfen Downs" in the Timeline, in `docs/screenshots/` (sitting booked 2026-12-31 10:00 AM)
 - [ ] 2.3.11 [backlog] [P3] Whisper... sends the same recap lines to one player, in order
 - [ ] 2.3.12 [backlog] [P3] Share... → Whole account: milestones name the character, and long lists end in "+N more"
 - [ ] 2.3.13 [backlog] [P3] After a raid attunement, it shows in Top wins and Share... includes "Attuned: <name>"
