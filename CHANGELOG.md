@@ -14,6 +14,10 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 - **Shared recaps are easier to read:** Share and `/progress share` post a title and up to four short lines (levels, first clears, milestones, the rest) instead of one long line. Long lists show the first few and "+N more". A single win or snapshot is still one line.
 - **Demo tour:** Share... shows you the lines it would post; still nothing is sent.
 
+### Known issues
+- After an Attune update, attunements a character finished long ago can show up once as new "Attuned" milestones at login.
+- Released before these were checked in game: the new recap lines in real guild, party and whisper chat, and a raid attunement in Top wins. Report anything odd on the CurseForge page.
+
 ## [1.1.0] - 2026-12-19
 
 ### Added
