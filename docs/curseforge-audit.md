@@ -56,3 +56,15 @@ Every change made to this project's CurseForge pages through the browser: the pl
 - **Not done:** nothing.
 - **Public pages:** at 09:30 UTC the relations weren't showing yet (they lag).
 - **Validation:** https://claude.ai/artifact/UgAz6v29t718V7WqisGLZ9, pending the user's check; it also covers the slug change of 2026-12-20.
+
+## 2027-01-02: description (project 1849379)
+
+- **Plan:** https://claude.ai/artifact/7HSTQCUjorZvWipuGTATEA, rows 5.1:
+  - 5.1 replace the description
+- **Approved:** every row ticked and "Proceed with UI driven update" clicked 2027-01-02 02:16:18 UTC; what was ticked matched each row.
+- **Backup:** `docs/curseforge-backup/2027-01-02/`: description, summary, relations and newest files, read 02:16:59 UTC, before any change.
+- **Done (project id and sign-in checked first):**
+  - 5.1 description saved and read back 02:29:33 UTC: 1269 words the same as `docs/curseforge-description.md` at e0079a4, 9 headings, no missing links. The first read, seconds after the save, still gave the old text; the next one was right.
+- **Not done:** nothing.
+- **Public pages:** at 02:32 UTC, signed out, the description matched word for word.
+- **Validation:** https://claude.ai/artifact/PixM95DRUgK2aeUt25GbRp, section 6, pending the user's check.
