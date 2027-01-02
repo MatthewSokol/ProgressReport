@@ -1,0 +1,107 @@
+{
+  "project": 1849379,
+  "readAt": "2027-01-02T02:16:59.779Z",
+  "name": "Progress Report (Weekly Recap)",
+  "slug": "progress-report",
+  "summary": "Recaps your week: levels, first dungeon clears, raid kills, gold and profession skill-ups for each character, your realm and your whole account.",
+  "defaultRelations": [
+    {
+      "id": 91724,
+      "projectAvatar": "https://media.forgecdn.net/avatars/379/727/637560544303936201.png",
+      "projectClassSlug": "addons",
+      "projectCreationDate": "2020-10-21T02:40:07.117Z",
+      "projectGameSlug": "wow",
+      "projectLastUpdated": "2026-12-30T04:32:12.773Z",
+      "projectName": "Attune",
+      "projectSlug": "attune",
+      "relatedProjectId": 414434,
+      "type": 2
+    },
+    {
+      "id": 91723,
+      "projectAvatar": "https://media.forgecdn.net/avatars/2319/996/639333315105577647.png",
+      "projectClassSlug": "addons",
+      "projectCreationDate": "2026-12-20T02:45:10.243Z",
+      "projectGameSlug": "wow",
+      "projectLastUpdated": "2026-12-21T19:44:43.493Z",
+      "projectName": "LagLens: Lag Snapshot Recorder",
+      "projectSlug": "laglens-lag-snapshot-recorder",
+      "relatedProjectId": 1888231,
+      "type": 2
+    }
+  ],
+  "files": [
+    {
+      "childFileType": 1,
+      "dateCreated": "2026-12-29T20:45:00.320Z",
+      "displayName": "Progress Report 1.2.0",
+      "downloadUrl": "https://edge.forgecdn.net/files/10718/268/ProgressReport-1.2.0.zip",
+      "downloads": 6,
+      "externalDownloads": 0,
+      "fileName": "ProgressReport-1.2.0.zip",
+      "gameVersions": [
+        {
+          "ID": 17053,
+          "Label": "1.60.1"
+        }
+      ],
+      "groupingType": 0,
+      "id": 10718268,
+      "isCookingSourceFile": false,
+      "isMarkedForManualRelease": false,
+      "parentFileId": null,
+      "platforms": [],
+      "releaseType": 1,
+      "size": 91031,
+      "status": 4
+    },
+    {
+      "childFileType": 1,
+      "dateCreated": "2026-12-19T03:47:11.410Z",
+      "displayName": "Progress Report 1.1.0",
+      "downloadUrl": "https://edge.forgecdn.net/files/10428/564/ProgressReport-1.1.0.zip",
+      "downloads": 8,
+      "externalDownloads": 0,
+      "fileName": "ProgressReport-1.1.0.zip",
+      "gameVersions": [
+        {
+          "ID": 17053,
+          "Label": "1.60.1"
+        }
+      ],
+      "groupingType": 0,
+      "id": 10428564,
+      "isCookingSourceFile": false,
+      "isMarkedForManualRelease": false,
+      "parentFileId": null,
+      "platforms": [],
+      "releaseType": 1,
+      "size": 87666,
+      "status": 4
+    },
+    {
+      "childFileType": 1,
+      "dateCreated": "2026-12-12T03:16:11.257Z",
+      "displayName": "Progress Report 1.0.0",
+      "downloadUrl": "https://edge.forgecdn.net/files/10236/963/ProgressReport-1.0.0.zip",
+      "downloads": 9,
+      "externalDownloads": 0,
+      "fileName": "ProgressReport-1.0.0.zip",
+      "gameVersions": [
+        {
+          "ID": 17053,
+          "Label": "1.60.1"
+        }
+      ],
+      "groupingType": 0,
+      "id": 10236963,
+      "isCookingSourceFile": false,
+      "isMarkedForManualRelease": false,
+      "parentFileId": null,
+      "platforms": [],
+      "releaseType": 1,
+      "size": 78274,
+      "status": 4
+    }
+  ]
+}
