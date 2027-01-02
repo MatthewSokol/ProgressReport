@@ -53,10 +53,10 @@ Key bindings (Key Bindings → AddOns → Progress Report): **Toggle Progress Re
 
 Options → AddOns → Progress Report, or `/progress settings`:
 
-- **Pop-up:** Never, Every week (default), Every 2 weeks, Every month, Every week and month.
+- **Recap pop-up:** Never, Every week (default), Every 2 weeks, Every month, Every week and month.
 - **A week runs:** Monday to Sunday (default), Sunday to Saturday, Weekly reset to weekly reset, Rolling 7 days.
 - **Auto snapshots:** Off, Major milestones (default), Every milestone.
-- **Screenshots with snapshots:** Never, Manual snapshots only (default), All snapshots.
+- **Screenshots:** Never, With my own snapshots (default), With every snapshot.
 - **Announce milestones in chat:** a line only you see (on by default).
 - **Chat logging:** Off (default), Basic.
 
